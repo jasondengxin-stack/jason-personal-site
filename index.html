@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>厨子邓 · Jason Deng — 在 AI 时代打捞人类文明碎片</title>
+  <meta name="description" content="一个在 AI 时代用跨学科思维打捞人类文明碎片的个人知识站。关于 AI 底层逻辑、彝族与三星堆、中国志怪、每日新知。" />
+  <meta name="author" content="Jason Deng" />
+  <meta property="og:title" content="厨子邓 · Jason Deng" />
+  <meta property="og:description" content="AI 时代的思考者 × 人类文明的探索者 × 西南在地的观察者" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jasondeng.xin/" />
+  <meta property="og:image" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta property="og:image:secure_url" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta itemprop="image" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <link rel="apple-touch-icon" href="site-share.jpg" />
+  <link rel="image_src" href="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <img class="wechat-share-image" src="site-share.jpg" alt="厨子邓 · Jason Deng 分享图" width="300" height="300" />
+
+  <!-- ============ 导航 ============ -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-label="厨子邓 首页">
+          <img src="logo.svg" alt="厨子邓 · Jason Deng" class="logo" />
+        </a>
+        <button class="nav-toggle" aria-label="切换菜单" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active">首页</a></li>
+          <li><a href="writing.html">文章</a></li>
+          <li><a href="sichuan-cuisine/">川味研究</a></li>
+          <li><a href="#media">影音</a></li>
+          <li><a href="tools.html">工具</a></li>
+          <li><a href="about.html">关于</a></li>
+          <li><a href="#subscribe" class="nav-cta">订阅</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero home-hero">
+      <div class="container hero-grid home-hero-grid">
+        <div class="hero-text">
+          <div class="hero-eyebrow">厨子邓 · Jason Deng</div>
+          <h1 class="hero-title">
+            用 AI 的火，<br/>
+            照亮文明的旧地图。
+          </h1>
+          <p class="hero-sub">
+            我在成都的银行工作，也在下班后经营这个个人知识站。这里收藏我对 AI 底层逻辑、彝族与三星堆、中国志怪、读书与现实褶皱的长期追问。
+          </p>
+          <div class="hero-actions">
+            <a href="writing.html" class="btn btn-primary">进入文章库 →</a>
+            <a href="#map" class="btn btn-ghost">看探索地图</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <div class="label">坐标</div>
+              <div class="value">成都 · 中国西南</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="label">身份</div>
+              <div class="value">银行职员 · 写作者</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="label">方法</div>
+              <div class="value">连接 · 追问 · 慢写</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo identity-card">
+          <div class="identity-card-head">
+            <span>个人知识站</span>
+            <span>2026</span>
+          </div>
+          <div class="hero-photo-frame">
+            <img src="photo.jpg" alt="Jason Deng" onerror="this.style.display='none';this.parentNode.classList.add('no-photo');" />
+          </div>
+          <div class="identity-note">
+            <strong>白天处理数字，夜里打捞文明。</strong>
+            <span>AI 时代的思考者 × 人类文明的探索者 × 西南在地的观察者</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 入口结构 ============ -->
+    <section class="section section-alt home-index" id="map">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Map · 网站结构</div>
+            <h2 class="section-title">这不是博客列表，是一张正在生长的思考地图</h2>
+          </div>
+        </div>
+
+        <div class="route-grid">
+          <a class="route-card route-featured" href="writing.html">
+            <span class="route-num">01</span>
+            <h3>文章库</h3>
+            <p>把已经想清楚的东西正式写出来：AI、文明、阅读、随笔，是这个站最完整的档案层。</p>
+            <span class="route-link">阅读所有文章 →</span>
+          </a>
+          <a class="route-card" href="#garden">
+            <span class="route-num">02</span>
+            <h3>数字花园</h3>
+            <p>还没有长成文章的句子、判断、问题和金句，先种在这里，等时间继续发酵。</p>
+            <span class="route-link">浏览思想碎片 →</span>
+          </a>
+          <a class="route-card" href="tools.html">
+            <span class="route-num">03</span>
+            <h3>工具集</h3>
+            <p>把个人工作流里反复需要的小能力做成工具：扫描、整理、归档，尽量本地运行。</p>
+            <span class="route-link">查看工具 →</span>
+          </a>
+          <a class="route-card" href="about.html">
+            <span class="route-num">04</span>
+            <h3>关于我</h3>
+            <p>为什么一个银行职员会同时研究 AI、彝文、三星堆、志怪和读书笔记。</p>
+            <span class="route-link">认识厨子邓 →</span>
+          </a>
+          <a class="route-card" href="#media">
+            <span class="route-num">05</span>
+            <h3>音频与视频</h3>
+            <p>把一部分思考从文字里拿出来，用声音和画面讲给路上的人、屏幕前的人。</p>
+            <span class="route-link">查看影音发布 →</span>
+          </a>
+          <a class="route-card route-research" href="sichuan-cuisine/">
+            <span class="route-num">06</span>
+            <h3>川味工程研究</h3>
+            <p>用历史、化学、传热传质和感官科学，拆解川菜形成与调味过程。</p>
+            <span class="route-link">进入交互图谱 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 四大支柱 ============ -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <div class="section-eyebrow">Territory · 写作疆域</div>
+            <h2 class="section-title">四条相互照亮的探索路径</h2>
+          </div>
+          <p>
+            我更关心那些能互相解释的东西：技术如何改变人，古老文明如何保存另一种可能，读书如何变成行动，现实的褶皱如何逼我们重新判断。
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">壹</div>
+            <h4>AI 思考</h4>
+            <p>从字节到词元的范式转移、Agent 时代、Vibe Coding，用第一性原理拆解这场我们正在亲历的革命。</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">贰</div>
+            <h4>文明探索</h4>
+            <p>彝族文字、三星堆青铜、中国志怪、丝路余晖，在西南的褶皱里寻找人类故事被忽略的版本。</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">叁</div>
+            <h4>读书笔记</h4>
+            <p>从《我从凉山来》到《纳瓦尔宝典》，把读过的书消化成可以分享的洞见，而不是知识搬运。</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">肆</div>
+            <h4>随笔反思</h4>
+            <p>关于服务业、五保户、进化与时代，一个普通人面对现实褶皱时的小小思考。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 川味工程研究 ============ -->
+    <section class="section flavor-research" id="flavor-research">
+      <div class="container flavor-research-grid">
+        <a class="flavor-research-preview" href="sichuan-cuisine/" aria-label="打开川味工程图谱">
+          <img src="sichuan-cuisine/share.png" alt="川味工程图谱交互实验台预览" />
+        </a>
+        <div class="flavor-research-copy">
+          <div class="section-eyebrow">Sichuan Lab · 西南在地研究</div>
+          <h2 class="section-title">把一口川味，拆解成可测量的系统</h2>
+          <p>
+            从辣椒传入、发酵调味料与菜籽油的耦合，到豆豉、花椒、沙姜在成菜过程中的味觉、嗅觉和视觉贡献。这个交互专题尝试用工程学语言描述厨师经验。
+          </p>
+          <div class="flavor-research-facts" aria-label="研究范围">
+            <span><strong>08</strong>核心食材</span>
+            <span><strong>05</strong>感官维度</span>
+            <span><strong>04</strong>过程变量</span>
+          </div>
+          <a href="sichuan-cuisine/" class="btn btn-primary">进入川味工程图谱 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 精选文章 ============ -->
+    <section class="section section-alt" id="latest">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Featured · 精选文章</div>
+            <h2 class="section-title">从这几篇开始读我</h2>
+          </div>
+          <a href="writing.html" class="section-link">查看全部 →</a>
+        </div>
+
+        <div class="featured-layout">
+          <article class="article-card article-card-large">
+            <span class="tag">AI 思考</span>
+            <h3><a href="#">告别"确定性"的时代——从"字节"到"词元"的范式转移</a></h3>
+            <p>当数字世界的最小单元从字节变成词元，编程、知识、决策的底层逻辑都将被重写。这不是一次技术升级，而是一次对"确定性"的告别。</p>
+            <div class="meta">
+              <span>2026 · 04 · 27</span>
+              <span>14 分钟阅读</span>
+            </div>
+          </article>
+
+          <div class="article-stack">
+            <article class="article-row">
+              <span>文明探索</span>
+              <h3><a href="#">彝文破译：一种文字如何讲述失落的山地史诗</a></h3>
+              <p>从毕摩的经书到三星堆的青铜，重新看见汉字之外的文明线索。</p>
+            </article>
+            <article class="article-row">
+              <span>读书笔记</span>
+              <h3><a href="#">读《我从凉山来》——大凉山褶皱里的现代性</a></h3>
+              <p>当外来的"现代"撞上本土的"在地"，谁在被改造，谁在保留自己的逻辑？</p>
+            </article>
+            <article class="article-row">
+              <span>随笔反思</span>
+              <h3><a href="#">为什么时间必须被统一？——从烽火到原子钟的同步史</a></h3>
+              <p>统一时间从来不是技术问题，而是协同与权力共同写下的文明史。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 音频与视频 ============ -->
+    <section class="section media-section" id="media">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Media · 音频与视频</div>
+            <h2 class="section-title">把一些想法，讲出来给你听</h2>
+          </div>
+          <a href="#subscribe" class="section-link">订阅更新 →</a>
+        </div>
+
+        <div class="media-grid">
+          <article class="media-feature">
+            <div class="media-frame">
+              <div class="media-play" aria-hidden="true"></div>
+              <div class="media-wave">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="media-copy">
+              <span class="media-type">音频札记</span>
+              <h3>AI 不是工具，是镜子</h3>
+              <p>从一次普通的 AI 协作聊起：为什么大模型真正改变的不是效率，而是我们理解“思考”的方式。</p>
+              <div class="media-meta">
+                <span>播客 · 18 分钟</span>
+                <span>筹备中</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="media-list">
+            <article class="media-item">
+              <span class="media-type">视频栏目</span>
+              <h3>三星堆、彝文与西南文明的暗线</h3>
+              <p>用更直观的方式讲文明探索：地图、图像、文本线索和一点点大胆联想。</p>
+              <div class="media-meta">
+                <span>视频 · 12 分钟</span>
+                <span>脚本整理中</span>
+              </div>
+            </article>
+
+            <article class="media-item">
+              <span class="media-type">声音随笔</span>
+              <h3>为什么我不太追热点</h3>
+              <p>写作节奏、准确性优先级，以及一个普通人如何保护自己的判断力。</p>
+              <div class="media-meta">
+                <span>音频 · 9 分钟</span>
+                <span>待发布</span>
+              </div>
+            </article>
+
+            <article class="media-item">
+              <span class="media-type">现场记录</span>
+              <h3>下班后的第二班：我的阅读与工具流</h3>
+              <p>Obsidian、AI、读书笔记和这个网站如何组成一个可持续的个人系统。</p>
+              <div class="media-meta">
+                <span>视频 · 15 分钟</span>
+                <span>待录制</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 项目与工具 ============ -->
+    <section class="section section-alt home-tools" id="workbench">
+      <div class="container workbench-grid">
+        <div>
+          <div class="section-eyebrow">Workbench · 工具与项目</div>
+          <h2 class="section-title">把想法沉淀成能反复使用的东西</h2>
+          <p class="section-copy">
+            这个站不只放文章，也会慢慢放一些我自己用得上的小工具。它们服务于同一件事：减少重复劳动，把注意力留给真正需要判断的部分。
+          </p>
+          <a href="tools.html" class="section-link">进入工具集 →</a>
+        </div>
+
+        <a class="tool-showcase" href="deposit-calculator.html">
+          <div class="tool-showcase-top">
+            <span>已上线</span>
+            <strong>日均存款倒推器</strong>
+          </div>
+          <p>输入当日年日均、当日时点和目标任务，倒推还需额外吸纳的存款资金。纯前端本地计算。</p>
+          <div class="tool-steps">
+            <span>日均</span>
+            <span>时点</span>
+            <span>目标</span>
+            <span>倒推</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 数字花园 ============ -->
+    <section class="section section-alt" id="garden">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Garden · 数字花园</div>
+            <h2 class="section-title">还没有写成文章，但值得留下的句子</h2>
+          </div>
+        </div>
+        <div class="garden-grid">
+          <div class="garden-item">
+            永远不要提前恐惧，事情会以一种奇妙的方式得到解决。
+            <span class="src">— 给未来的自己</span>
+          </div>
+          <div class="garden-item">
+            让 AI 在进化，AI 也让我们在进化。这不是对抗，是协同长大。
+            <span class="src">— 2026 春</span>
+          </div>
+          <div class="garden-item">
+            准确性 &gt; 完整性 &gt; 可读性 &gt; 时效性。<br/>
+            写东西的优先级，按这个排。
+            <span class="src">— 内容信条</span>
+          </div>
+          <div class="garden-item">
+            西南的褶皱里，藏着这块土地最不容易被均质化的部分。
+            <span class="src">— 读《袍哥》札记</span>
+          </div>
+          <div class="garden-item">
+            AI 不是工具，是镜子。它让我们重新看清什么是"思考"。
+            <span class="src">— 关于词元的笔记</span>
+          </div>
+          <div class="garden-item">
+            连接两件看似无关的事，是这个时代最被低估的能力。
+            <span class="src">— 跨学科笔记</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 关于导览 ============ -->
+    <section class="section about-strip" id="about-strip">
+      <div class="container about-strip-inner">
+        <div>
+          <div class="section-eyebrow">About · 人在现场</div>
+          <h2>一个在规整世界里，寻找未被规整部分的人。</h2>
+        </div>
+        <p>
+          白天的工作训练我理解规则，夜里的阅读提醒我规则之外还有经验、传说、地方性与人的复杂性。我写作，是为了把这些线索接起来。
+        </p>
+        <a href="about.html" class="btn btn-ghost">读完整介绍</a>
+      </div>
+    </section>
+
+    <!-- ============ 订阅 ============ -->
+    <section class="subscribe" id="subscribe">
+      <div class="subscribe-inner">
+        <h2>每当一个想法成熟，给你寄一封信</h2>
+        <p>不定期、不打扰。只在我真的想清楚一件事的时候。可随时退订。</p>
+        <form class="subscribe-form" onsubmit="event.preventDefault();alert('订阅功能将在接入 Newsletter 服务后启用');">
+          <input type="email" placeholder="你的邮箱地址" required aria-label="邮箱" />
+          <button type="submit">订阅</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>厨子邓 · Jason Deng</h4>
+          <p>在 AI 时代用跨学科思维打捞人类文明碎片。一个银行职员的第二大脑。</p>
+        </div>
+        <div class="footer-col">
+          <h5>导航</h5>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="writing.html">文章</a></li>
+            <li><a href="sichuan-cuisine/">川味研究</a></li>
+            <li><a href="#media">影音</a></li>
+            <li><a href="about.html">关于</a></li>
+            <li><a href="#garden">数字花园</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>分类</h5>
+          <ul>
+            <li><a href="writing.html#ai">AI 思考</a></li>
+            <li><a href="writing.html#culture">文明探索</a></li>
+            <li><a href="writing.html#reading">读书笔记</a></li>
+            <li><a href="writing.html#essays">随笔反思</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>关联</h5>
+          <ul>
+            <li><a href="mailto:jason.dengxin@gmail.com">邮箱</a></li>
+            <li><a href="admin.html" rel="nofollow">管理后台</a></li>
+            <li><a href="#" rel="me">微信公众号</a></li>
+            <li><a href="#" rel="me">小红书</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jason Deng · jasondeng.xin · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">蜀ICP备2026024937号</a></span>
+        <span>用 Obsidian 写 · 用 Claude 思考 · 在阿里云上托管</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="content-data.js"></script>
+  <script src="site-content.js"></script>
+</body>
+</html>

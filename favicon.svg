@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 背景圆：暖米色底 -->
+  <circle cx="32" cy="32" r="30" fill="#f3eddf"/>
+
+  <!-- 几何标：简化版双矩交叉 -->
+  <g transform="translate(32, 30)">
+    <!-- 左斜矩形：深林绿 -->
+    <rect
+      x="-14" y="-16"
+      width="16" height="32"
+      rx="4" ry="4"
+      fill="none"
+      stroke="#2d4a2b"
+      stroke-width="4.5"
+      transform="rotate(-14 0 0)"
+    />
+    <!-- 右斜矩形：陶土橙 -->
+    <rect
+      x="-2" y="-16"
+      width="16" height="32"
+      rx="4" ry="4"
+      fill="none"
+      stroke="#c97b3a"
+      stroke-width="4.5"
+      transform="rotate(14 0 0)"
+    />
+    <!-- 中心圆点 -->
+    <circle cx="0" cy="0" r="2.5" fill="#c97b3a" opacity="0.85"/>
+  </g>
+</svg>

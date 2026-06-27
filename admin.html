@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理后台 · 厨子邓 · Jason Deng</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <section class="admin-login" id="admin-login">
+      <div class="admin-panel">
+        <div class="section-eyebrow">Admin · 管理后台</div>
+        <h1>登录内容管理</h1>
+        <p id="login-hint">第一次使用时，请先设置一个管理员密码。密码只保存在当前浏览器。</p>
+        <form id="login-form" class="admin-form">
+          <label>
+            <span>管理员密码</span>
+            <input type="password" id="admin-password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="btn btn-primary" id="login-submit">进入后台</button>
+        </form>
+        <p class="admin-note">
+          部署到 Node 服务器后，这里会保存到云端数据文件，并把音视频上传到服务器 uploads 目录。直接打开本地文件时会自动退回本机预览模式。
+        </p>
+      </div>
+    </section>
+
+    <section class="admin-console" id="admin-console" hidden>
+      <header class="admin-topbar">
+        <div>
+          <div class="section-eyebrow">Content Desk</div>
+          <h1>文章与影音管理</h1>
+        </div>
+        <div class="admin-actions">
+          <a href="index.html" class="btn btn-ghost">查看首页</a>
+          <button type="button" class="btn btn-ghost" id="logout-btn">退出</button>
+        </div>
+      </header>
+
+      <div class="admin-grid">
+        <aside class="admin-sidebar">
+          <button type="button" class="admin-tab active" data-tab="articles">文章</button>
+          <button type="button" class="admin-tab" data-tab="media">音频与视频</button>
+          <button type="button" class="admin-tab" data-tab="settings">数据</button>
+        </aside>
+
+        <section class="admin-workspace">
+          <div class="admin-section active" id="tab-articles">
+            <div class="admin-section-head">
+              <div>
+                <h2>文章管理</h2>
+                <p>首页会自动取前 4 篇作为精选，文章页会显示全部。</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="new-article">新增文章</button>
+            </div>
+            <div class="admin-editor-layout">
+              <div class="admin-list" id="article-list"></div>
+              <form class="admin-form editor-form" id="article-form">
+                <input type="hidden" id="article-index" />
+                <label><span>标题</span><input id="article-title" required /></label>
+                <label><span>摘要</span><textarea id="article-summary" rows="5" required></textarea></label>
+                <div class="admin-two">
+                  <label>
+                    <span>分类</span>
+                    <select id="article-category">
+                      <option value="ai">AI 思考</option>
+                      <option value="culture">文明探索</option>
+                      <option value="reading">读书笔记</option>
+                      <option value="essays">随笔反思</option>
+                    </select>
+                  </label>
+                  <label><span>日期</span><input id="article-date" placeholder="2026 · 05 · 24" required /></label>
+                </div>
+                <div class="admin-two">
+                  <label><span>阅读时长</span><input id="article-readtime" placeholder="12 分钟阅读" /></label>
+                  <label><span>外部链接</span><input id="article-url" placeholder="留空则自动生成详情页" /></label>
+                </div>
+                <label>
+                  <span>文章正文</span>
+                  <textarea id="article-body" rows="14" placeholder="在这里直接编辑完整文章。空一行会分成新的段落。"></textarea>
+                </label>
+                <div class="editor-actions">
+                  <button type="submit" class="btn btn-primary">保存文章</button>
+                  <a href="article.html" class="btn btn-ghost" id="preview-article">预览正文</a>
+                  <button type="button" class="btn btn-ghost danger" id="delete-article">删除</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-section" id="tab-media">
+            <div class="admin-section-head">
+              <div>
+                <h2>音频与视频管理</h2>
+                <p>首页会把第 1 条显示为主推，其余显示为列表。链接可以填小宇宙、B 站、视频号落地页等。</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="new-media">新增影音</button>
+            </div>
+            <div class="admin-editor-layout">
+              <div class="admin-list" id="media-list"></div>
+              <form class="admin-form editor-form" id="media-form">
+                <input type="hidden" id="media-index" />
+                <label><span>类型</span><input id="media-type" placeholder="音频札记 / 视频栏目" required /></label>
+                <label><span>标题</span><input id="media-title" required /></label>
+                <label><span>简介</span><textarea id="media-summary" rows="5" required></textarea></label>
+                <div class="admin-two">
+                  <label><span>时长/格式</span><input id="media-detail" placeholder="视频 · 12 分钟" /></label>
+                  <label><span>状态</span><input id="media-status" placeholder="已发布 / 筹备中" /></label>
+                </div>
+                <label><span>发布链接</span><input id="media-url" placeholder="https://..." /></label>
+                <label>
+                  <span>上传音视频文件</span>
+                  <input type="file" id="media-file" accept="audio/*,video/*" />
+                </label>
+                <div class="upload-status" id="media-file-status">尚未上传文件。也可以只填写外部发布链接。</div>
+                <div class="admin-media-preview" id="media-preview"></div>
+                <div class="editor-actions">
+                  <button type="submit" class="btn btn-primary">保存影音</button>
+                  <button type="button" class="btn btn-ghost" id="remove-media-file">移除文件</button>
+                  <button type="button" class="btn btn-ghost danger" id="delete-media">删除</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-section" id="tab-settings">
+            <div class="admin-section-head">
+              <div>
+                <h2>数据备份</h2>
+                <p>云端模式下数据保存在服务器 data/content.json；本地文件模式下数据保存在浏览器里。重要更新建议定期导出备份。</p>
+              </div>
+            </div>
+            <div class="admin-data-tools">
+              <button type="button" class="btn btn-primary" id="export-data">导出 JSON</button>
+              <label class="btn btn-ghost file-btn">
+                导入 JSON
+                <input type="file" id="import-data" accept="application/json" />
+              </label>
+              <button type="button" class="btn btn-ghost danger" id="reset-data">恢复默认内容</button>
+              <button type="button" class="btn btn-ghost" id="change-password">修改密码</button>
+            </div>
+            <textarea id="data-preview" class="data-preview" rows="18" readonly></textarea>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- toast 必须放在 admin-console 外面，否则 console 处于 hidden 状态时 toast 也会被 [hidden] 隐藏，
+         导致登录失败时用户看不到任何错误反馈 -->
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="content-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

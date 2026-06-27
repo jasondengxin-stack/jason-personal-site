@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工具集 · 厨子邓 · Jason Deng</title>
+  <meta name="description" content="实用小工具集：日均存款倒推器、智行核查助手、文稿扫描仪。尽量本地运行，减少重复劳动。" />
+  <meta name="author" content="Jason Deng" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="site-share.jpg" />
+  <link rel="image_src" href="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta property="og:image" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta property="og:image:secure_url" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <meta itemprop="image" content="https://jasondeng.xin/site-share.jpg?v=20260528" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== 工具集专属样式 ===== */
+
+    .tools-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem;
+    }
+    .tool-entry {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.8rem;
+      border: 1.5px solid var(--line);
+      position: relative;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    a.tool-entry:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -20px rgba(31,42,28,0.25);
+    }
+    .tool-entry.coming-soon {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .tool-entry-num {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+    .tool-entry-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--bg-soft);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--line);
+    }
+    .tool-entry h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .tool-entry p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .tool-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .tool-badge.available {
+      background: rgba(45,74,43,0.12);
+      color: var(--green);
+    }
+    .tool-badge.soon {
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+
+    /* ===== 扫描仪应用 ===== */
+    .scanner-app {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .tool-intro {
+      color: var(--ink-soft);
+      max-width: 62ch;
+      margin-bottom: 0.5rem;
+      line-height: 1.78;
+    }
+    .tool-privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    /* 上传区域 */
+    .upload-zone {
+      border: 2px dashed var(--line);
+      border-radius: 16px;
+      padding: 2.8rem 2rem;
+      text-align: center;
+      background: var(--card);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--green);
+      background: rgba(45,74,43,0.03);
+    }
+    .upload-zone-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1.2rem;
+      background: var(--bg-soft);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      border: 1px solid var(--line);
+    }
+    .upload-zone h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+    .upload-zone p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+    .upload-btns {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 队列 */
+    .queue-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .queue-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .queue-count-badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .image-queue {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+    .queue-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .queue-item:hover {
+      border-color: var(--green-soft);
+      box-shadow: 0 8px 20px -12px rgba(31,42,28,0.2);
+    }
+    .queue-item-thumb {
+      aspect-ratio: 3/4;
+      background: var(--bg-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .queue-item-thumb canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .queue-item-del {
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 22px; height: 22px;
+      background: rgba(31,42,28,0.65);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.7rem;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+      border: none;
+      line-height: 1;
+    }
+    .queue-item:hover .queue-item-del { opacity: 1; }
+    .queue-item-info {
+      padding: 0.7rem 0.8rem;
+    }
+    .queue-item-name {
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-bottom: 0.2rem;
+    }
+    .queue-item-status {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .queue-item-status.done { color: var(--green); }
+    .queue-item-status.processing { color: var(--terracotta); }
+    .queue-item-row-btns {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .q-btn {
+      flex: 1;
+      padding: 0.28rem 0.3rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .q-btn:hover { border-color: var(--green); color: var(--green); }
+    .q-btn.red:hover { border-color: #b03020; color: #b03020; }
+
+    .queue-empty {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* 选项面板 */
+    .options-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.4rem 1.7rem;
+    }
+    .options-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.1rem;
+    }
+    .opt-group label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .opt-group select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      appearance: auto;
+    }
+    .opt-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .range-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* 导出面板 */
+    .export-panel {
+      background: linear-gradient(130deg, var(--green) 0%, var(--green-soft) 100%);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .export-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+    .export-info p {
+      font-size: 0.9rem;
+      opacity: 0.82;
+    }
+    .export-btns {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .btn-pdf {
+      background: var(--bg);
+      color: var(--green);
+      padding: 0.7rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-pdf:hover { background: var(--terracotta); color: var(--bg); transform: translateY(-1px); }
+    .btn-pdf:disabled { opacity: 0.4; cursor: default; transform: none; }
+    .btn-pdf-ghost {
+      background: transparent;
+      color: rgba(243,237,223,0.9);
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1.5px solid rgba(243,237,223,0.45);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-pdf-ghost:hover { border-color: rgba(243,237,223,0.85); background: rgba(243,237,223,0.1); }
+    .progress-wrap {
+      background: rgba(243,237,223,0.2);
+      border-radius: 999px;
+      height: 4px;
+      overflow: hidden;
+      margin-top: 0.9rem;
+      display: none;
+    }
+    .progress-wrap.on { display: block; }
+    .progress-fill {
+      height: 100%;
+      background: var(--bg);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* ===== 编辑模态框 ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,30,20,0.72);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border-radius: 20px;
+      width: min(95vw, 920px);
+      max-height: 92vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 40px 80px -20px rgba(20,30,20,0.5);
+    }
+    .modal-head {
+      padding: 1.1rem 1.7rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .modal-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .modal-close-btn {
+      width: 30px; height: 30px;
+      background: var(--bg-soft);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
+    }
+    .modal-close-btn:hover { background: var(--line); }
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 1.4rem;
+      padding: 1.4rem 1.7rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .canvas-wrap {
+      background: #1c1c1c;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+    #edit-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 55vh;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .modal-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .ctrl-group label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .bw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    .bw-btn {
+      padding: 0.45rem 0.4rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .bw-btn.active, .bw-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(45,74,43,0.07);
+    }
+    .ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .ctrl-action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .ctrl-action-btns .btn {
+      justify-content: center;
+    }
+    .modal-foot {
+      padding: 1rem 1.7rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 0.7rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    /* ===== 摄像头模态框 ===== */
+    .camera-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    #cam-video {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      background: #000;
+      display: block;
+    }
+    .cam-btns { display: flex; gap: 0.75rem; }
+
+    @media (max-width: 680px) {
+      .modal-body { grid-template-columns: 1fr; }
+      .export-panel { flex-direction: column; text-align: center; }
+      .export-btns { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <img class="wechat-share-image" src="site-share.jpg" alt="厨子邓 · Jason Deng 分享图" width="300" height="300" />
+
+  <!-- 导航 -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-label="厨子邓 首页">
+          <img src="logo.svg" alt="厨子邓 · Jason Deng" class="logo" />
+        </a>
+        <button class="nav-toggle" aria-label="切换菜单" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="writing.html">文章</a></li>
+          <li><a href="index.html#media">影音</a></li>
+          <li><a href="tools.html" class="active">工具</a></li>
+          <li><a href="about.html">关于</a></li>
+          <li><a href="index.html#subscribe" class="nav-cta">订阅</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">Tools · 工具集</div>
+        <h1>为日常工作<br/>打造的<em>小工具</em></h1>
+        <p class="lede">每个工具都来自一个真实的需求。全程在浏览器本地运行，无需安装，文件不离开你的设备。</p>
+      </div>
+    </section>
+
+    <!-- 工具概览 -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Overview · 概览</div>
+            <h2 class="section-title">现有工具</h2>
+          </div>
+        </div>
+        <div class="tools-overview">
+          <a href="deposit-calculator.html" class="tool-entry">
+            <div class="tool-entry-num">壹</div>
+            <div class="tool-entry-icon">¥</div>
+            <h3>日均存款倒推器</h3>
+            <p>输入当日年日均、当日时点和目标日均任务，倒推还需额外吸纳的存款资金。</p>
+            <span class="tool-badge available">已上线</span>
+          </a>
+          <a href="#scanner" class="tool-entry">
+            <div class="tool-entry-num">贰</div>
+            <div class="tool-entry-icon">🗒️</div>
+            <h3>文稿扫描仪</h3>
+            <p>上传或拍摄图片，自动识别文稿边界并透视校正，黑白化处理后将多张合并导出为 PDF。</p>
+            <span class="tool-badge available">已上线</span>
+          </a>
+          <a href="verification-route.html" class="tool-entry">
+            <div class="tool-entry-num">叁</div>
+            <div class="tool-entry-icon"><img src="zhixing-logo.svg" alt="" style="width:34px;height:34px;" /></div>
+            <h3>智行核查助手</h3>
+            <p>粘贴地址或上传定位截图，提取联系人与电话，以城南优品道广场为起返点规划上门核查路线并导出 PDF。</p>
+            <span class="tool-badge available">已上线</span>
+          </a>
+          <div class="tool-entry coming-soon">
+            <div class="tool-entry-num">肆</div>
+            <div class="tool-entry-icon">⏳</div>
+            <h3>更多工具</h3>
+            <p>持续开发中……</p>
+            <span class="tool-badge soon">即将推出</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 文稿扫描仪 -->
+    <section class="section" id="scanner">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Tool 01 · 工具一</div>
+            <h2 class="section-title">文稿扫描仪</h2>
+          </div>
+        </div>
+
+        <p class="tool-intro">
+          上传图片或调用摄像头拍摄，自动识别文稿边界并进行透视校正，将内容黑白化处理后，多张图像合并生成一份完整的 PDF 文件供导出。可手动调整识别到的四个角点。
+        </p>
+        <div class="tool-privacy-note">
+          🔒 全程本地运行，图像不会上传至任何服务器
+        </div>
+
+        <div class="scanner-app" style="margin-top:2rem;">
+
+          <!-- 上传区 -->
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-zone-icon">📂</div>
+            <h3>添加图像</h3>
+            <p>将图片拖放到此处，或点击按钮选择</p>
+            <div class="upload-btns" id="upload-btns">
+              <button class="btn btn-primary" id="btn-pick">选择文件</button>
+              <button class="btn btn-ghost" id="btn-camera">📷 调用摄像头</button>
+            </div>
+            <input type="file" id="file-input" accept="image/*" multiple hidden />
+          </div>
+
+          <!-- 图像队列 -->
+          <div id="queue-container">
+            <div class="queue-empty">暂无图像——在上方添加后将显示在这里</div>
+          </div>
+
+          <!-- 处理选项 -->
+          <div class="options-panel" id="options-panel" style="display:none;">
+            <div class="options-title">处理选项</div>
+            <div class="options-grid">
+              <div class="opt-group">
+                <label>黑白模式</label>
+                <select id="opt-bw">
+                  <option value="adaptive">自适应阈值（推荐）</option>
+                  <option value="otsu">Otsu 自动阈值</option>
+                  <option value="grayscale">灰度（不二值化）</option>
+                  <option value="original">保留原色</option>
+                </select>
+              </div>
+              <div class="opt-group">
+                <label>对比度增强 <span id="contrast-label">50</span></label>
+                <input type="range" id="opt-contrast" min="0" max="100" value="50"
+                  oninput="document.getElementById('contrast-label').textContent=this.value" />
+                <div class="range-row"><span>弱</span><span>强</span></div>
+              </div>
+              <div class="opt-group">
+                <label>PDF 页面大小</label>
+                <select id="opt-size">
+                  <option value="a4">A4</option>
+                  <option value="letter">Letter</option>
+                  <option value="a3">A3</option>
+                </select>
+              </div>
+              <div class="opt-group">
+                <label>PDF 方向</label>
+                <select id="opt-orient">
+                  <option value="auto">自动检测</option>
+                  <option value="portrait">纵向</option>
+                  <option value="landscape">横向</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 导出 -->
+          <div class="export-panel" id="export-panel" style="display:none;">
+            <div class="export-info">
+              <h3>准备好了</h3>
+              <p id="export-summary">共 0 张图像</p>
+              <div class="progress-wrap" id="progress-wrap">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+            <div class="export-btns">
+              <button class="btn-pdf" id="btn-gen">生成并下载 PDF</button>
+              <button class="btn-pdf-ghost" onclick="clearAll()">清空重来</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>厨子邓 · Jason Deng</h4>
+          <p>在 AI 时代用跨学科思维打捞人类文明碎片。一个银行职员的第二大脑。</p>
+        </div>
+        <div class="footer-col">
+          <h5>导航</h5>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="writing.html">文章</a></li>
+            <li><a href="tools.html">工具</a></li>
+            <li><a href="about.html">关于</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>工具</h5>
+          <ul>
+            <li><a href="deposit-calculator.html">日均存款倒推器</a></li>
+            <li><a href="verification-route.html">智行核查助手</a></li>
+            <li><a href="tools.html#scanner">文稿扫描仪</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>关联</h5>
+          <ul>
+            <li><a href="mailto:jason.dengxin@gmail.com">邮箱</a></li>
+            <li><a href="#" rel="me">微信公众号</a></li>
+            <li><a href="#" rel="me">小红书</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jason Deng · jasondeng.xin · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">蜀ICP备2026024937号</a></span>
+        <span>用 Obsidian 写 · 用 Claude 思考 · 在阿里云上托管</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 摄像头模态框 -->
+  <div class="modal-overlay" id="cam-modal">
+    <div class="modal-box" style="max-width:660px;">
+      <div class="modal-head">
+        <h3>摄像头拍摄</h3>
+        <button class="modal-close-btn" onclick="closeCamera()">✕</button>
+      </div>
+      <div class="camera-body">
+        <video id="cam-video" autoplay playsinline></video>
+        <div class="cam-btns">
+          <button class="btn btn-primary" onclick="capturePhoto()">拍摄</button>
+          <button class="btn btn-ghost" onclick="closeCamera()">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑模态框 -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>调整文稿边界 <span style="font-size:0.82rem;color:var(--muted);font-family:var(--font-sans);font-weight:400;">— 拖动橙色角点</span></h3>
+        <button class="modal-close-btn" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="edit-canvas"></canvas>
+        </div>
+        <div class="modal-controls">
+          <div class="ctrl-group">
+            <label>黑白效果预览</label>
+            <div class="bw-grid">
+              <button class="bw-btn active" data-bw="adaptive" onclick="setEditBW(this)">自适应</button>
+              <button class="bw-btn" data-bw="otsu" onclick="setEditBW(this)">Otsu</button>
+              <button class="bw-btn" data-bw="grayscale" onclick="setEditBW(this)">灰度</button>
+              <button class="bw-btn" data-bw="original" onclick="setEditBW(this)">原色</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label>对比度</label>
+            <input type="range" id="edit-contrast" min="0" max="100" value="50" oninput="redrawEditCanvas()" />
+          </div>
+          <div class="ctrl-group">
+            <label>亮度</label>
+            <input type="range" id="edit-brightness" min="-60" max="60" value="0" oninput="redrawEditCanvas()" />
+          </div>
+          <div class="ctrl-action-btns">
+            <button class="btn btn-primary" onclick="autoDetect()" style="justify-content:center;">🔍 自动识别边界</button>
+            <button class="btn btn-ghost" onclick="resetCorners()" style="justify-content:center;">重置为全图</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closeEditModal()">取消</button>
+        <button class="btn btn-primary" onclick="confirmEdit()">确认应用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+  /* ============================================================
+     文稿扫描仪 — 全部逻辑
+  ============================================================ */
+
+  // ── 状态 ──────────────────────────────────────────────────
+  const items = [];           // { id, name, srcCanvas, outCanvas, corners, bw, contrast, brightness }
+  let editIdx  = -1;          // 当前编辑的 item 索引
+  let editCorners  = null;    // [{x,y} × 4]  原图坐标
+  let editBW       = 'adaptive';
+  let draggingCorner = -1;
+  let cameraStream = null;
+
+  const MAX_DIM = 2000;       // 处理时最大边长
+
+  // ── 文件输入 ──────────────────────────────────────────────
+  const fileInput  = document.getElementById('file-input');
+  const uploadZone = document.getElementById('upload-zone');
+
+  document.getElementById('btn-pick').addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  document.getElementById('btn-camera').addEventListener('click', (e) => {
+    e.stopPropagation();
+    openCamera();
+  });
+  uploadZone.addEventListener('click', () => fileInput.click());
+  uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', (e) => { handleFiles(e.target.files); fileInput.value = ''; });
+
+  function handleFiles(files) {
+    Array.from(files).filter(f => f.type.startsWith('image/')).forEach(loadFile);
+  }
+
+  function loadFile(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = limitCanvas(img);
+        addItem(c, file.name);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function limitCanvas(img) {
+    const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width  = Math.round(img.width  * scale);
+    c.height = Math.round(img.height * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+
+  function addItem(srcCanvas, name) {
+    const id      = Date.now() + Math.random();
+    const corners = detectCorners(srcCanvas);
+    const item = { id, name: name || '图像', srcCanvas, outCanvas: null, corners, bw: 'adaptive', contrast: 50, brightness: 0 };
+    item.outCanvas = processImage(item);
+    items.push(item);
+    renderQueue();
+  }
+
+  // ── 文档边界检测（Hough 变换）────────────────────────────
+  function detectCorners(src) {
+    const DET = 600;
+    const scale = Math.min(1, DET / Math.max(src.width, src.height));
+    const sw = Math.round(src.width * scale), sh = Math.round(src.height * scale);
+
+    const tmp = document.createElement('canvas');
+    tmp.width = sw; tmp.height = sh;
+    tmp.getContext('2d').drawImage(src, 0, 0, sw, sh);
+
+    const id = tmp.getContext('2d').getImageData(0, 0, sw, sh);
+    const gray    = toGray(id.data, sw, sh);
+    const blurred = gaussianBlur(gray, sw, sh, 1.5);
+    const edges   = sobel(blurred, sw, sh);
+
+    // 取第 88 百分位作为边缘阈值（保留最显著的 12% 边缘像素）
+    const sorted = Array.from(edges).sort((a, b) => a - b);
+    const thr = sorted[Math.floor(sorted.length * 0.88)];
+    const binary = new Uint8Array(sw * sh);
+    for (let i = 0; i < edges.length; i++) binary[i] = edges[i] > thr ? 1 : 0;
+
+    // ── Hough 累加器 ──
+    const diag = Math.ceil(Math.sqrt(sw * sw + sh * sh));
+    const nA = 180, nR = 2 * diag + 1;
+    const acc = new Int32Array(nA * nR);
+    const cosT = new Float32Array(nA), sinT = new Float32Array(nA);
+    for (let a = 0; a < nA; a++) {
+      cosT[a] = Math.cos(a * Math.PI / nA);
+      sinT[a] = Math.sin(a * Math.PI / nA);
+    }
+    // 关键：只对图像四周 20% 边框带内的边缘像素投票
+    // 避免文档内部文字行、表格线被误识别为文档边界
+    const bx = Math.round(sw * 0.20), by = Math.round(sh * 0.20);
+    for (let y = 1; y < sh - 1; y++)
+      for (let x = 1; x < sw - 1; x++) {
+        if (!binary[y * sw + x]) continue;
+        if (x >= bx && x <= sw - bx && y >= by && y <= sh - by) continue; // 跳过中心内容区
+        for (let a = 0; a < nA; a++) {
+          const rho = Math.round(x * cosT[a] + y * sinT[a]) + diag;
+          if (rho >= 0 && rho < nR) acc[a * nR + rho]++;
+        }
+      }
+
+    // 提取峰值（NMS 抑制近邻）
+    const lines = houghPeaks(acc, nA, nR, diag, 30, 8, 20);
+    if (lines.length < 4) return defaultCorners(src.width, src.height);
+
+    // 区分水平线（45°~135°）与垂直线（其余），按投票数降序
+    const hL = lines.filter(l => { const d = l.theta * 180 / Math.PI; return d > 45 && d < 135; })
+                    .sort((a, b) => b.votes - a.votes);
+    const vL = lines.filter(l => { const d = l.theta * 180 / Math.PI; return d <= 45 || d >= 135; })
+                    .sort((a, b) => b.votes - a.votes);
+    if (hL.length < 2 || vL.length < 2) return defaultCorners(src.width, src.height);
+
+    // 取间距最大且距离足够的两条 H 线（文档上下边）与两条 V 线（左右边）
+    const h1 = hL[0];
+    const h2 = hL.slice(1).find(l => Math.abs(l.rho - h1.rho) > sh * 0.2);
+    const v1 = vL[0];
+    const v2 = vL.slice(1).find(l => Math.abs(l.rho - v1.rho) > sw * 0.2);
+    if (!h2 || !v2) return defaultCorners(src.width, src.height);
+
+    // 计算四个交点
+    const pts = [lineX(h1, v1), lineX(h1, v2), lineX(h2, v2), lineX(h2, v1)].filter(Boolean);
+    if (pts.length < 4) return defaultCorners(src.width, src.height);
+
+    const ordered = orderQuad(pts);
+    // 合理性检验：检测到的四边形面积不应小于图像面积的 4%
+    if (quadArea(ordered) < src.width * src.height * 0.04)
+      return defaultCorners(src.width, src.height);
+
+    return ordered.map(p => ({ x: p.x / scale, y: p.y / scale }));
+  }
+
+  function houghPeaks(acc, nA, nR, diag, n, sa, sr) {
+    const copy = new Int32Array(acc);
+    const out  = [];
+    for (let i = 0; i < n; i++) {
+      let max = 20, ba = 0, br = 0;
+      for (let a = 0; a < nA; a++)
+        for (let r = 0; r < nR; r++)
+          if (copy[a * nR + r] > max) { max = copy[a * nR + r]; ba = a; br = r; }
+      if (max <= 20) break;
+      out.push({ theta: ba * Math.PI / nA, rho: br - diag, votes: max });
+      for (let da = -sa; da <= sa; da++)
+        for (let dr = -sr; dr <= sr; dr++) {
+          const na = ((ba + da) % nA + nA) % nA, nr = br + dr;
+          if (nr >= 0 && nr < nR) copy[na * nR + nr] = 0;
+        }
+    }
+    return out;
+  }
+
+  function lineX(l1, l2) {
+    const c1 = Math.cos(l1.theta), s1 = Math.sin(l1.theta);
+    const c2 = Math.cos(l2.theta), s2 = Math.sin(l2.theta);
+    const det = c1 * s2 - c2 * s1;
+    if (Math.abs(det) < 1e-6) return null;
+    return { x: (l1.rho * s2 - l2.rho * s1) / det, y: (l2.rho * c1 - l1.rho * c2) / det };
+  }
+
+  function orderQuad(pts) {
+    const sorted = [...pts].sort((a, b) => a.y - b.y);
+    const top = sorted.slice(0, 2).sort((a, b) => a.x - b.x);
+    const bot = sorted.slice(2).sort((a, b) => a.x - b.x);
+    return [top[0], top[1], bot[1], bot[0]]; // TL TR BR BL
+  }
+
+  function quadArea(pts) {
+    let a = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const j = (i + 1) % pts.length;
+      a += pts[i].x * pts[j].y - pts[j].x * pts[i].y;
+    }
+    return Math.abs(a) / 2;
+  }
+
+  function defaultCorners(w, h) {
+    const m = 0.03;
+    return [{ x: w*m, y: h*m }, { x: w*(1-m), y: h*m },
+            { x: w*(1-m), y: h*(1-m) }, { x: w*m, y: h*(1-m) }];
+  }
+
+  function toGray(data, w, h) {
+    const g = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++)
+      g[i] = 0.299 * data[i*4] + 0.587 * data[i*4+1] + 0.114 * data[i*4+2];
+    return g;
+  }
+
+  function gaussianBlur(g, w, h, sigma) {
+    const r = Math.ceil(sigma * 2.5) | 0;
+    const k = 2 * r + 1;
+    const ker = new Float32Array(k);
+    let sum = 0;
+    for (let i = 0; i < k; i++) { const x = i - r; ker[i] = Math.exp(-x * x / (2 * sigma * sigma)); sum += ker[i]; }
+    for (let i = 0; i < k; i++) ker[i] /= sum;
+
+    const tmp = new Float32Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        let s = 0;
+        for (let j = 0; j < k; j++) s += g[y * w + Math.max(0, Math.min(w-1, x - r + j))] * ker[j];
+        tmp[y * w + x] = s;
+      }
+    const out = new Float32Array(w * h);
+    for (let x = 0; x < w; x++)
+      for (let y = 0; y < h; y++) {
+        let s = 0;
+        for (let j = 0; j < k; j++) s += tmp[Math.max(0, Math.min(h-1, y - r + j)) * w + x] * ker[j];
+        out[y * w + x] = s;
+      }
+    return out;
+  }
+
+  function sobel(g, w, h) {
+    const out = new Float32Array(w * h);
+    for (let y = 1; y < h-1; y++)
+      for (let x = 1; x < w-1; x++) {
+        const gx = -g[(y-1)*w+(x-1)] - 2*g[y*w+(x-1)] - g[(y+1)*w+(x-1)]
+                  + g[(y-1)*w+(x+1)] + 2*g[y*w+(x+1)] + g[(y+1)*w+(x+1)];
+        const gy = -g[(y-1)*w+(x-1)] - 2*g[(y-1)*w+x] - g[(y-1)*w+(x+1)]
+                  + g[(y+1)*w+(x-1)] + 2*g[(y+1)*w+x] + g[(y+1)*w+(x+1)];
+        out[y*w+x] = Math.sqrt(gx*gx + gy*gy);
+      }
+    return out;
+  }
+
+  // ── 透视变换 ──────────────────────────────────────────────
+  function warpPerspective(src, corners) {
+    const [tl, tr, br, bl] = corners;
+    const outW = Math.round(Math.max(dist(tl,tr), dist(bl,br)));
+    const outH = Math.round(Math.max(dist(tl,bl), dist(tr,br)));
+
+    const dst = document.createElement('canvas');
+    dst.width = outW; dst.height = outH;
+
+    const dstPts = [{x:0,y:0},{x:outW,y:0},{x:outW,y:outH},{x:0,y:outH}];
+    const H = computeH(dstPts, corners);  // dst→src
+
+    const srcCtx = src.getContext('2d');
+    const sd = srcCtx.getImageData(0, 0, src.width, src.height);
+    const dstCtx = dst.getContext('2d');
+    const dd = dstCtx.createImageData(outW, outH);
+    const sw = src.width, sh = src.height;
+
+    for (let dy = 0; dy < outH; dy++) {
+      for (let dx = 0; dx < outW; dx++) {
+        const ww = H[6]*dx + H[7]*dy + H[8];
+        const sx = (H[0]*dx + H[1]*dy + H[2]) / ww;
+        const sy = (H[3]*dx + H[4]*dy + H[5]) / ww;
+        const x0 = Math.floor(sx), y0 = Math.floor(sy);
+        const x1 = x0+1, y1 = y0+1;
+        const di = (dy*outW+dx)*4;
+        if (x0 < 0 || y0 < 0 || x1 >= sw || y1 >= sh) {
+          dd.data[di]=dd.data[di+1]=dd.data[di+2]=255; dd.data[di+3]=255; continue;
+        }
+        const fx = sx-x0, fy = sy-y0;
+        const i00=(y0*sw+x0)*4, i10=(y0*sw+x1)*4, i01=(y1*sw+x0)*4, i11=(y1*sw+x1)*4;
+        for (let c = 0; c < 3; c++)
+          dd.data[di+c] = Math.round(
+            sd.data[i00+c]*(1-fx)*(1-fy) + sd.data[i10+c]*fx*(1-fy) +
+            sd.data[i01+c]*(1-fx)*fy     + sd.data[i11+c]*fx*fy
+          );
+        dd.data[di+3] = 255;
+      }
+    }
+    dstCtx.putImageData(dd, 0, 0);
+    return dst;
+  }
+
+  function dist(a, b) { return Math.hypot(b.x-a.x, b.y-a.y); }
+
+  function computeH(sp, dp) {  // 求单应矩阵 H 使 dp = H * sp
+    const A = [], b = [];
+    for (let i = 0; i < 4; i++) {
+      const { x: sx, y: sy } = sp[i], { x: dx, y: dy } = dp[i];
+      A.push([sx,sy,1,0,0,0,-dx*sx,-dx*sy]); b.push(dx);
+      A.push([0,0,0,sx,sy,1,-dy*sx,-dy*sy]); b.push(dy);
+    }
+    const h = gaussElim(A, b);
+    return [h[0],h[1],h[2], h[3],h[4],h[5], h[6],h[7],1];
+  }
+
+  function gaussElim(A, b) {
+    const n = b.length;
+    const M = A.map((r,i) => [...r, b[i]]);
+    for (let c = 0; c < n; c++) {
+      let pr = c;
+      for (let r = c+1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[pr][c])) pr = r;
+      [M[c], M[pr]] = [M[pr], M[c]];
+      const pv = M[c][c];
+      if (Math.abs(pv) < 1e-10) continue;
+      for (let r = 0; r < n; r++) {
+        if (r === c) continue;
+        const f = M[r][c] / pv;
+        for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+      }
+    }
+    return M.map((r,i) => r[n] / r[i]);
+  }
+
+  // ── 黑白处理 ──────────────────────────────────────────────
+  function applyBW(canvas, bw, contrast, brightness) {
+    const w = canvas.width, h = canvas.height;
+    const ctx = canvas.getContext('2d');
+    const sd  = ctx.getImageData(0, 0, w, h).data;
+    const cf  = contrast / 50, bf = brightness; // cf: 0..2 正常=1
+
+    const gray = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++)
+      gray[i] = 0.299*sd[i*4] + 0.587*sd[i*4+1] + 0.114*sd[i*4+2];
+
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    const od  = out.getContext('2d').createImageData(w, h);
+
+    if (bw === 'original') {
+      for (let i = 0; i < w * h; i++) {
+        const di = i * 4;
+        for (let c = 0; c < 3; c++)
+          od.data[di+c] = Math.max(0, Math.min(255, (sd[di+c]-128)*cf+128+bf));
+        od.data[di+3] = 255;
+      }
+
+    } else if (bw === 'grayscale') {
+      const sh = unsharpMask(gray, w, h, 0.8, 1.0);
+      for (let i = 0; i < w * h; i++) {
+        const di = i * 4;
+        od.data[di]=od.data[di+1]=od.data[di+2]=Math.round(Math.max(0,Math.min(255,(sh[i]-128)*cf+128+bf)));
+        od.data[di+3] = 255;
+      }
+
+    } else if (bw === 'otsu') {
+      const sh  = unsharpMask(gray, w, h, 0.8, 1.0);
+      const adj = adjArr(sh, w * h, cf, bf);
+      const thr = otsuThreshold(adj);
+      for (let i = 0; i < w * h; i++) {
+        const di = i * 4, v = adj[i] > thr ? 255 : 0;
+        od.data[di]=od.data[di+1]=od.data[di+2]=v; od.data[di+3]=255;
+      }
+
+    } else {
+      // ── adaptive：背景归一化 → 锐化 → Otsu 二值化 ──────────
+      // 原理：大范围模糊估算纸张底色，每像素 ÷ 底色实现相对亮度归一化，
+      //       消除不均匀光照与阴影，使文字与白底对比度最大化后再做 Otsu。
+      const norm = bgNormalize(gray, w, h);
+      const sh   = unsharpMask(norm, w, h, 0.8, 1.0);
+      const adj  = adjArr(sh, w * h, cf, bf);
+      const thr  = Math.min(otsuThreshold(adj) * 1.06, 232);
+      for (let i = 0; i < w * h; i++) {
+        const di = i * 4, v = adj[i] > thr ? 255 : 0;
+        od.data[di]=od.data[di+1]=od.data[di+2]=v; od.data[di+3]=255;
+      }
+    }
+
+    out.getContext('2d').putImageData(od, 0, 0);
+    return out;
+  }
+
+  function adjArr(src, len, cf, bf) {
+    const out = new Float32Array(len);
+    for (let i = 0; i < len; i++) out[i] = Math.max(0, Math.min(255, (src[i]-128)*cf+128+bf));
+    return out;
+  }
+
+  function unsharpMask(g, w, h, sigma, amount) {
+    const blur = gaussianBlur(g, w, h, sigma);
+    const out  = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++)
+      out[i] = Math.max(0, Math.min(255, g[i] + amount * (g[i] - blur[i])));
+    return out;
+  }
+
+  // 背景归一化：下采样 4× → 多次 box blur 估算纸张底色 → 双线性上采样 → 像素 ÷ 底色 × 255
+  function bgNormalize(gray, w, h) {
+    const DS = 4;
+    const sw = Math.ceil(w / DS), sh = Math.ceil(h / DS);
+    const small = new Float32Array(sw * sh);
+    for (let y = 0; y < sh; y++)
+      for (let x = 0; x < sw; x++) {
+        let s = 0, n = 0;
+        for (let dy = 0; dy < DS; dy++)
+          for (let dx = 0; dx < DS; dx++) {
+            s += gray[Math.min(h-1,y*DS+dy)*w + Math.min(w-1,x*DS+dx)]; n++;
+          }
+        small[y*sw+x] = s / n;
+      }
+    const r = Math.max(4, Math.round(Math.min(sw, sh) * 0.10));
+    let bg = small;
+    for (let p = 0; p < 3; p++) bg = boxBlurPass(bg, sw, sh, r);
+    const out = new Float32Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const sx = x / DS, sy = y / DS;
+        const x0 = Math.min(sw-2, Math.floor(sx)), y0 = Math.min(sh-2, Math.floor(sy));
+        const fx = sx-x0, fy = sy-y0;
+        const bgv = bg[y0*sw+x0]*(1-fx)*(1-fy) + bg[y0*sw+x0+1]*fx*(1-fy)
+                  + bg[(y0+1)*sw+x0]*(1-fx)*fy  + bg[(y0+1)*sw+x0+1]*fx*fy;
+        out[y*w+x] = Math.min(255, (gray[y*w+x] / Math.max(12, bgv)) * 255);
+      }
+    return out;
+  }
+
+  function boxBlurPass(g, w, h, r) {
+    const tmp = new Float32Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        let s = 0, n = 0;
+        for (let k = -r; k <= r; k++) { s += g[y*w+Math.max(0,Math.min(w-1,x+k))]; n++; }
+        tmp[y*w+x] = s/n;
+      }
+    const out = new Float32Array(w * h);
+    for (let x = 0; x < w; x++)
+      for (let y = 0; y < h; y++) {
+        let s = 0, n = 0;
+        for (let k = -r; k <= r; k++) { s += tmp[Math.max(0,Math.min(h-1,y+k))*w+x]; n++; }
+        out[y*w+x] = s/n;
+      }
+    return out;
+  }
+
+  function otsuThreshold(gray) {
+    const hist = new Float32Array(256);
+    for (let i = 0; i < gray.length; i++) hist[Math.round(Math.min(255,Math.max(0,gray[i])))]++;
+    const tot = gray.length;
+    let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+    let sumB = 0, wB = 0, best = 0, thr = 128;
+    for (let t = 0; t < 256; t++) {
+      wB += hist[t]; if (!wB) continue;
+      const wF = tot - wB; if (!wF) break;
+      sumB += t * hist[t];
+      const mB = sumB/wB, mF = (sum-sumB)/wF, v = wB*wF*(mB-mF)**2;
+      if (v > best) { best = v; thr = t; }
+    }
+    return thr;
+  }
+
+  // ── 完整处理 ──────────────────────────────────────────────
+  function processImage(item) {
+    const warped = warpPerspective(item.srcCanvas, item.corners);
+    return applyBW(warped, item.bw, item.contrast, item.brightness);
+  }
+
+  // ── 队列渲染 ──────────────────────────────────────────────
+  function renderQueue() {
+    const cont    = document.getElementById('queue-container');
+    const optP    = document.getElementById('options-panel');
+    const expP    = document.getElementById('export-panel');
+
+    if (!items.length) {
+      cont.innerHTML = '<div class="queue-empty">暂无图像——在上方添加后将显示在这里</div>';
+      optP.style.display = expP.style.display = 'none';
+      return;
+    }
+    optP.style.display = expP.style.display = '';
+    document.getElementById('export-summary').textContent = `共 ${items.length} 张图像，点击按钮生成 PDF`;
+
+    let html = `<div class="queue-section-header">
+      <span class="queue-section-title">图像队列</span>
+      <span class="queue-count-badge">${items.length} 张</span>
+    </div>
+    <div class="image-queue" id="img-queue">`;
+
+    items.forEach((item, i) => {
+      html += `<div class="queue-item">
+        <div class="queue-item-thumb"><canvas id="th-${item.id}" width="200" height="267"></canvas></div>
+        <button class="queue-item-del" onclick="removeItem(${i})">✕</button>
+        <div class="queue-item-info">
+          <div class="queue-item-name">${item.name}</div>
+          <div class="queue-item-status done">已处理</div>
+          <div class="queue-item-row-btns">
+            <button class="q-btn" onclick="openEdit(${i})">编辑</button>
+            ${i > 0 ? `<button class="q-btn" onclick="moveItem(${i},-1)">↑</button>` : ''}
+            ${i < items.length-1 ? `<button class="q-btn" onclick="moveItem(${i},1)">↓</button>` : ''}
+            <button class="q-btn red" onclick="removeItem(${i})">删除</button>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+    cont.innerHTML = html;
+
+    // 绘制缩略图
+    items.forEach(item => {
+      const el = document.getElementById(`th-${item.id}`);
+      if (!el || !item.outCanvas) return;
+      const ctx = el.getContext('2d');
+      const s = item.outCanvas, tw=200, th=267;
+      const ar = s.width/s.height;
+      let dw,dh,dx,dy;
+      if (ar > tw/th) { dw=tw; dh=tw/ar; dx=0; dy=(th-dh)/2; }
+      else            { dh=th; dw=th*ar; dy=0; dx=(tw-dw)/2; }
+      ctx.fillStyle='#f5f0e8'; ctx.fillRect(0,0,tw,th);
+      ctx.drawImage(s, dx, dy, dw, dh);
+    });
+  }
+
+  function removeItem(i) { items.splice(i,1); renderQueue(); }
+
+  function moveItem(i, d) {
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    renderQueue();
+  }
+
+  function clearAll() {
+    if (items.length && !confirm('确定清空所有图像吗？')) return;
+    items.length = 0;
+    renderQueue();
+  }
+
+  // ── 编辑模态框 ────────────────────────────────────────────
+  let editCanvas = null, editDisplayScale = 1;
+
+  function openEdit(i) {
+    editIdx     = i;
+    const item  = items[i];
+    editCorners = item.corners.map(p => ({...p}));
+    editBW      = item.bw;
+    draggingCorner = -1;
+
+    document.getElementById('edit-contrast').value   = item.contrast;
+    document.getElementById('edit-brightness').value = item.brightness;
+    document.querySelectorAll('.bw-btn').forEach(b => b.classList.toggle('active', b.dataset.bw === editBW));
+
+    editCanvas = document.getElementById('edit-canvas');
+    const src  = item.srcCanvas;
+    const wrap = document.getElementById('canvas-wrap');
+
+    const maxW = Math.min((wrap.offsetWidth || 600) - 32, 700);
+    const maxH = window.innerHeight * 0.55;
+    const scale = Math.min(maxW / src.width, maxH / src.height, 1);
+    editDisplayScale = scale;
+
+    editCanvas.width  = Math.round(src.width  * scale);
+    editCanvas.height = Math.round(src.height * scale);
+
+    redrawEditCanvas();
+    setupEditDrag();
+    document.getElementById('edit-modal').classList.add('open');
+  }
+
+  function redrawEditCanvas() {
+    if (!editCanvas || editIdx < 0) return;
+    const src  = items[editIdx].srcCanvas;
+    const ctx  = editCanvas.getContext('2d');
+    const s    = editDisplayScale;
+    const bw   = editBW;
+    const c    = parseInt(document.getElementById('edit-contrast').value);
+    const b    = parseInt(document.getElementById('edit-brightness').value);
+
+    // 绘制处理后的预览（先透视，再黑白）
+    const previewCorners = editCorners.map(p => ({x: p.x, y: p.y}));
+    const warped  = warpPerspective(src, previewCorners);
+    const bwed    = applyBW(warped, bw, c, b);
+
+    // 在编辑画布上绘制原图 + 叠加半透明处理预览
+    ctx.clearRect(0, 0, editCanvas.width, editCanvas.height);
+    ctx.drawImage(src, 0, 0, editCanvas.width, editCanvas.height);
+
+    // 叠加边框和角点
+    ctx.save();
+    ctx.setLineDash([7, 4]);
+    ctx.strokeStyle = 'rgba(201,123,58,0.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    editCorners.forEach((p, i) => {
+      const x = p.x * s, y = p.y * s;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    // 角点手柄
+    editCorners.forEach((p, i) => {
+      const x = p.x * s, y = p.y * s;
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, Math.PI*2);
+      ctx.fillStyle = i === draggingCorner ? 'rgba(201,123,58,1)' : 'rgba(201,123,58,0.85)';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([]);
+      ctx.stroke();
+    });
+  }
+
+  function setupEditDrag() {
+    const canvas = editCanvas;
+
+    function getPos(e) {
+      const rect  = canvas.getBoundingClientRect();
+      const scaleX = canvas.width  / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left)  * scaleX / editDisplayScale,
+        y: (clientY - rect.top)   * scaleY / editDisplayScale,
+      };
+    }
+
+    function startDrag(e) {
+      e.preventDefault();
+      const pos = getPos(e);
+      const src = items[editIdx].srcCanvas;
+      draggingCorner = -1;
+      let minD = 20 / editDisplayScale;
+      editCorners.forEach((c, i) => {
+        const d = dist(pos, c);
+        if (d < minD) { minD = d; draggingCorner = i; }
+      });
+    }
+
+    function moveDrag(e) {
+      if (draggingCorner < 0) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      const src = items[editIdx].srcCanvas;
+      editCorners[draggingCorner] = {
+        x: Math.max(0, Math.min(src.width,  pos.x)),
+        y: Math.max(0, Math.min(src.height, pos.y)),
+      };
+      redrawEditCanvas();
+    }
+
+    function endDrag() { draggingCorner = -1; redrawEditCanvas(); }
+
+    canvas.onmousedown  = startDrag;
+    canvas.ontouchstart = startDrag;
+    canvas.onmousemove  = moveDrag;
+    canvas.ontouchmove  = moveDrag;
+    canvas.onmouseup    = endDrag;
+    canvas.ontouchend   = endDrag;
+  }
+
+  function setEditBW(btn) {
+    editBW = btn.dataset.bw;
+    document.querySelectorAll('.bw-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    redrawEditCanvas();
+  }
+
+  function autoDetect() {
+    if (editIdx < 0) return;
+    editCorners = detectCorners(items[editIdx].srcCanvas);
+    redrawEditCanvas();
+  }
+
+  function resetCorners() {
+    if (editIdx < 0) return;
+    const s = items[editIdx].srcCanvas;
+    const m = Math.min(s.width, s.height) * 0.01;
+    editCorners = [
+      {x: m,        y: m       },
+      {x: s.width-m, y: m      },
+      {x: s.width-m, y: s.height-m},
+      {x: m,        y: s.height-m},
+    ];
+    redrawEditCanvas();
+  }
+
+  function confirmEdit() {
+    if (editIdx < 0) return;
+    const item      = items[editIdx];
+    item.corners    = editCorners.map(p => ({...p}));
+    item.bw         = editBW;
+    item.contrast   = parseInt(document.getElementById('edit-contrast').value);
+    item.brightness = parseInt(document.getElementById('edit-brightness').value);
+    item.outCanvas  = processImage(item);
+    closeEditModal();
+    renderQueue();
+  }
+
+  function closeEditModal() {
+    document.getElementById('edit-modal').classList.remove('open');
+    editIdx = -1;
+  }
+
+  // ── 摄像头 ────────────────────────────────────────────────
+  async function openCamera() {
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      document.getElementById('cam-video').srcObject = cameraStream;
+      document.getElementById('cam-modal').classList.add('open');
+    } catch (err) {
+      alert('无法访问摄像头：' + err.message);
+    }
+  }
+
+  function closeCamera() {
+    if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+    document.getElementById('cam-modal').classList.remove('open');
+  }
+
+  function capturePhoto() {
+    const vid = document.getElementById('cam-video');
+    const c   = document.createElement('canvas');
+    c.width = vid.videoWidth; c.height = vid.videoHeight;
+    c.getContext('2d').drawImage(vid, 0, 0);
+    addItem(c, `拍摄_${new Date().toLocaleTimeString()}`);
+    closeCamera();
+  }
+
+  // ── PDF 生成 ──────────────────────────────────────────────
+  document.getElementById('btn-gen').addEventListener('click', generatePDF);
+
+  async function generatePDF() {
+    if (!items.length) { alert('请先添加图像'); return; }
+
+    const btn = document.getElementById('btn-gen');
+    btn.disabled = true; btn.textContent = '生成中…';
+
+    const pw = document.getElementById('progress-wrap');
+    const pf = document.getElementById('progress-fill');
+    pw.classList.add('on');
+
+    try {
+      const { jsPDF } = window.jspdf;
+      const pageSize  = document.getElementById('opt-size').value;
+      const orient    = document.getElementById('opt-orient').value;
+
+      let pdf = null;
+
+      for (let i = 0; i < items.length; i++) {
+        pf.style.width = `${((i+0.5)/items.length)*92}%`;
+        await new Promise(r => setTimeout(r, 8));
+
+        const src  = items[i].outCanvas || items[i].srcCanvas;
+        const w    = src.width, h = src.height;
+        const dataUrl = src.toDataURL('image/jpeg', 0.92);
+
+        const po = orient === 'auto' ? (w > h ? 'landscape' : 'portrait') : orient;
+
+        if (i === 0) pdf = new jsPDF({ orientation: po, unit: 'mm', format: pageSize });
+        else         pdf.addPage(pageSize, po);
+
+        const pW = pdf.internal.pageSize.getWidth();
+        const pH = pdf.internal.pageSize.getHeight();
+        const ia = w/h, pa = pW/pH;
+        let iw,ih,ix,iy;
+        if (ia > pa) { iw=pW; ih=pW/ia; ix=0; iy=(pH-ih)/2; }
+        else         { ih=pH; iw=pH*ia; iy=0; ix=(pW-iw)/2; }
+        pdf.addImage(dataUrl, 'JPEG', ix, iy, iw, ih);
+      }
+
+      pf.style.width = '100%';
+
+      const d   = new Date();
+      const fn  = `文稿_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.pdf`;
+      pdf.save(fn);
+
+      setTimeout(() => { pw.classList.remove('on'); pf.style.width='0%'; btn.disabled=false; btn.textContent='生成并下载 PDF'; }, 1800);
+
+    } catch (err) {
+      console.error(err);
+      alert('PDF 生成失败：' + err.message);
+      pw.classList.remove('on');
+      btn.disabled = false; btn.textContent = '生成并下载 PDF';
+    }
+  }
+
+  // ── 点击模态框外关闭 ──────────────────────────────────────
+  document.getElementById('edit-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeEditModal();
+  });
+  document.getElementById('cam-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeCamera();
+  });
+  </script>
+</body>
+</html>

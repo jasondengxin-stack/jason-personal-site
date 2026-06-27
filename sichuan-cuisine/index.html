@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="以工程学方法研究川菜的形成、调味、食材与感官响应。"
+    />
+    <title>川味工程图谱 · 厨子邓</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="返回厨子邓首页">
+        <span class="brand-mark">川</span>
+        <span>川味工程图谱</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="../index.html">厨子邓首页</a>
+        <a href="#formation">形成机制</a>
+        <a href="#lab">调味工程</a>
+        <a href="#ingredients">食材谱系</a>
+        <a href="#protocol">实验方法</a>
+      </nav>
+      <a class="header-action" href="#lab">进入实验台 <span>↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>把一口川味，<br />拆解成可测量的系统。</h1>
+          <p>
+            从历史演化、物质迁移、热反应与感官响应出发，建立川菜风味的因果链、参数域和可复现实验。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#lab">运行风味模拟</a>
+            <a class="text-link" href="#methodology">查看研究框架 <span>→</span></a>
+          </div>
+          <div class="hero-metrics" aria-label="研究范围">
+            <div><strong>24</strong><span>经典味型待建模</span></div>
+            <div><strong>08</strong><span>首批核心食材</span></div>
+            <div><strong>05</strong><span>感官响应维度</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="川味核心调味料视觉组合">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="specimen specimen-douchi" aria-hidden="true"></div>
+          <div class="specimen specimen-pepper" aria-hidden="true"></div>
+          <div class="specimen specimen-douban" aria-hidden="true"></div>
+          <div class="specimen specimen-ginger" aria-hidden="true"></div>
+          <div class="hero-caption">
+            <span>风味系统 / 001</span>
+            <strong>发酵 · 辛麻 · 油相萃取</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="formation" id="formation">
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <div>
+            <h2>川味不是一个配方，<br />而是一条演化链。</h2>
+            <p>地理供给、人口迁徙、作物传播、发酵技术与餐饮工业共同塑造今天的川菜。</p>
+          </div>
+        </div>
+        <div class="timeline" role="list">
+          <article class="timeline-item active" role="listitem" tabindex="0">
+            <span>先秦至宋</span>
+            <strong>盐与蜀椒</strong>
+            <p>井盐提供咸味基础；花椒形成地域辨识度，发酵与保存解决季节性供给。</p>
+          </article>
+          <article class="timeline-item" role="listitem" tabindex="0">
+            <span>明末清初</span>
+            <strong>辣椒传入</strong>
+            <p>新作物进入西南，在湿润环境、盐业基础和移民饮食中逐步本地化。</p>
+          </article>
+          <article class="timeline-item" role="listitem" tabindex="0">
+            <span>清中晚期</span>
+            <strong>复合味成形</strong>
+            <p>辣椒、花椒、豆瓣、泡菜与菜籽油耦合，形成麻辣之外的多层味型。</p>
+          </article>
+          <article class="timeline-item" role="listitem" tabindex="0">
+            <span>民国至当代</span>
+            <strong>餐馆体系化</strong>
+            <p>成都与重庆餐饮业推动技法命名、菜式定型、厨师教育和跨地域传播。</p>
+          </article>
+          <article class="timeline-item" role="listitem" tabindex="0">
+            <span>未来</span>
+            <strong>参数化与验证</strong>
+            <p>用浓度、温度、时间、粒径和感官量表描述经验，实现可重复的风味控制。</p>
+          </article>
+        </div>
+        <p class="evidence-note">
+          历史链为综合研究框架；具体断代与因果关系需结合地方志、作物史和物质文化研究持续校订。
+        </p>
+      </section>
+
+      <section class="lab-section" id="lab">
+        <div class="lab-heading">
+          <span class="section-index">02</span>
+          <div>
+            <h2>风味实验台</h2>
+            <p>调节加工变量，观察模型对味觉、嗅觉、视觉与扩散的预测。</p>
+          </div>
+          <div class="confidence-key">
+            <span><i class="dot observed"></i>文献支持</span>
+            <span><i class="dot hypothesis"></i>工程假设</span>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <aside class="controls">
+            <label class="select-label" for="ingredientSelect">当前研究食材</label>
+            <select id="ingredientSelect"></select>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="dose">用量</label>
+                <output id="doseOutput"></output>
+              </div>
+              <input id="dose" type="range" />
+              <div class="range-labels"><span id="doseMin"></span><span id="doseMax"></span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="temperature">温度</label>
+                <output id="temperatureOutput"></output>
+              </div>
+              <input id="temperature" min="20" max="220" value="140" type="range" />
+              <div class="range-labels"><span>20°C</span><span>220°C</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="time">加热时间</label>
+                <output id="timeOutput"></output>
+              </div>
+              <input id="time" min="0" max="300" value="90" type="range" />
+              <div class="range-labels"><span>0 s</span><span>300 s</span></div>
+            </div>
+
+            <fieldset class="phase-control">
+              <legend>介质状态</legend>
+              <button data-phase="water">水相</button>
+              <button data-phase="emulsion">乳化</button>
+              <button class="active" data-phase="oil">油相</button>
+            </fieldset>
+            <button class="run-button" id="runSimulation">运行模拟 <span>▶</span></button>
+          </aside>
+
+          <div class="radar-panel">
+            <div class="panel-title">
+              <span>感官响应预测</span>
+              <small>0—10 标准化强度</small>
+            </div>
+            <svg id="radar" viewBox="0 0 520 480" role="img" aria-label="感官响应雷达图">
+              <g id="radarGrid"></g>
+              <polygon id="radarPolygon" points="" />
+              <g id="radarPoints"></g>
+              <g id="radarLabels"></g>
+            </svg>
+            <div class="radar-legend">
+              <span><i></i>当前参数预测</span>
+              <span class="dashed"><i></i>建议目标区间</span>
+            </div>
+          </div>
+
+          <article class="ingredient-readout">
+            <div class="readout-top">
+              <div>
+                <span id="ingredientCategory"></span>
+                <h3 id="ingredientName"></h3>
+                <p id="ingredientLatin"></p>
+              </div>
+              <div class="readout-image" id="readoutImage"></div>
+            </div>
+            <p class="ingredient-summary" id="ingredientSummary"></p>
+            <div class="signal-list" id="signalList"></div>
+            <div class="mechanism">
+              <span>关键机制</span>
+              <p id="mechanismText"></p>
+            </div>
+            <div class="model-status">
+              <span>模型性质</span>
+              <strong id="modelStatus">半经验预测</strong>
+              <span>需经感官小组校准</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="ingredients" id="ingredients">
+        <div class="section-heading compact">
+          <span class="section-index">03</span>
+          <div>
+            <h2>食材谱系</h2>
+            <p>每种食材都是一个“物质包”：前体物、挥发物、色素、盐、酸和微生物共同参与成菜。</p>
+          </div>
+        </div>
+        <div class="ingredient-rail" id="ingredientRail"></div>
+      </section>
+
+      <section class="methodology" id="methodology">
+        <div class="section-heading">
+          <span class="section-index">04</span>
+          <div>
+            <h2>从经验配方，<br />到可证伪模型。</h2>
+            <p>以质量守恒、传热传质、反应动力学和心理物理学组织研究，而不是把厨师经验压缩成一个神秘数字。</p>
+          </div>
+        </div>
+        <div class="causal-chain">
+          <div><span>输入</span><strong>品种 / 产地 / 成熟度</strong><small>原料基线</small></div>
+          <b>→</b>
+          <div><span>过程</span><strong>温度 / 时间 / 粒径</strong><small>工艺窗口</small></div>
+          <b>→</b>
+          <div><span>物质</span><strong>萃取 / 挥发 / 反应</strong><small>浓度变化</small></div>
+          <b>→</b>
+          <div><span>感知</span><strong>阈值 / 强度 / 愉悦度</strong><small>人群响应</small></div>
+        </div>
+        <div class="equation">
+          <span>基础模型</span>
+          <strong>I = I<sub>max</sub> · C<sup>n</sup> / (EC<sub>50</sub><sup>n</sup> + C<sup>n</sup>)</strong>
+          <p>用 Hill 型曲线描述“剂量—感知强度”；再叠加温度造成的萃取增益与挥发损失。参数必须由实验估计。</p>
+        </div>
+      </section>
+
+      <section class="protocol" id="protocol">
+        <div class="protocol-copy">
+          <span class="section-index">05</span>
+          <h2>沙姜 / 清水<br />剂量响应实验</h2>
+          <p>
+            “每升水多少克”没有脱离时间、温度、粒径和油脂条件的唯一答案。以下是用于确定阈值与最佳区间的实验设计，而非既定事实。
+          </p>
+          <button id="protocolButton">展开完整协议 <span>＋</span></button>
+        </div>
+        <div class="protocol-table">
+          <div class="protocol-row header">
+            <span>组别</span><span>沙姜 / 水</span><span>控制变量</span><span>测量</span>
+          </div>
+          <div class="protocol-row"><span>A0</span><strong>0.00 g/L</strong><span>80°C · 10 min · 1 mm</span><span>空白基线</span></div>
+          <div class="protocol-row"><span>A1</span><strong>0.25 g/L</strong><span>同上</span><span>检测阈值</span></div>
+          <div class="protocol-row"><span>A2</span><strong>0.50 g/L</strong><span>同上</span><span>识别阈值</span></div>
+          <div class="protocol-row active"><span>A3</span><strong>1.00 g/L</strong><span>同上</span><span>候选中心点</span></div>
+          <div class="protocol-row"><span>A4</span><strong>2.00 g/L</strong><span>同上</span><span>饱和 / 刺激</span></div>
+          <div class="protocol-row"><span>A5</span><strong>4.00 g/L</strong><span>同上</span><span>排斥与苦感风险</span></div>
+        </div>
+        <div class="protocol-detail" id="protocolDetail">
+          <div><strong>样本</strong><span>≥ 30 名消费者 + 10—12 名训练型评价员</span></div>
+          <div><strong>盲法</strong><span>三位随机码；Williams 拉丁方平衡呈样次序</span></div>
+          <div><strong>量表</strong><span>香气、辛感、木质感、苦感、愉悦度各 0—10</span></div>
+          <div><strong>分析</strong><span>混合效应模型 + 剂量响应曲线 + 多重比较校正</span></div>
+        </div>
+      </section>
+
+      <section class="sources">
+        <div>
+          <span class="section-index">06</span>
+          <h2>证据说明</h2>
+        </div>
+        <div class="source-content">
+          <p>
+            本页区分“已有研究支持的机制”与“等待实验标定的参数”。模拟器用于提出假设和设计实验，不能替代仪器分析与人体感官评价。
+          </p>
+          <div class="source-links">
+            <a href="https://www.mdpi.com/2304-8158/11/3/303" target="_blank" rel="noreferrer">花椒风味与麻感研究综述 ↗</a>
+            <a href="https://www.mdpi.com/2304-8158/10/18/2942" target="_blank" rel="noreferrer">郫县豆瓣挥发性风味研究 ↗</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=douchi+volatile+flavor" target="_blank" rel="noreferrer">豆豉挥发物研究索引 ↗</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Kaempferia+galanga+volatile" target="_blank" rel="noreferrer">沙姜挥发性成分研究索引 ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand"><span class="brand-mark">川</span><span>川味工程图谱</span></div>
+      <p>厨子邓 · 西南在地研究 · 参数需经实验校准 · 2026</p>
+      <a href="#top">返回顶部 ↑</a>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

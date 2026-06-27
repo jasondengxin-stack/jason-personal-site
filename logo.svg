@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" role="img" aria-label="厨子邓 · Jason Deng">
+  <!-- 几何标：两个相交的圆角矩形，形成"编织"意象，代表跨学科思维 -->
+  <g transform="translate(16, 8)">
+    <!-- 左斜矩形：深林绿 -->
+    <rect
+      x="4" y="2"
+      width="36" height="52"
+      rx="8" ry="8"
+      fill="none"
+      stroke="#2d4a2b"
+      stroke-width="5"
+      transform="rotate(-12 22 28)"
+    />
+    <!-- 右斜矩形：陶土橙 -->
+    <rect
+      x="22" y="2"
+      width="36" height="52"
+      rx="8" ry="8"
+      fill="none"
+      stroke="#c97b3a"
+      stroke-width="5"
+      transform="rotate(12 40 28)"
+    />
+    <!-- 交点高光：用小圆点标记交织中心 -->
+    <circle cx="30" cy="28" r="3" fill="#c97b3a" opacity="0.7"/>
+  </g>
+
+  <!-- 站点名（横排，在几何标右侧） -->
+  <text
+    x="148" y="34"
+    font-family="'Songti SC', 'Source Han Serif SC', serif"
+    font-size="15"
+    fill="#2d4a2b"
+    letter-spacing="2"
+    text-anchor="middle"
+  >厨子邓</text>
+
+  <text
+    x="148" y="52"
+    font-family="'Inter', 'Helvetica Neue', sans-serif"
+    font-size="8.5"
+    fill="#6b6358"
+    letter-spacing="1.8"
+    text-anchor="middle"
+  >JASON DENG</text>
+</svg>

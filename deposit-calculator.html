@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日均存款倒推器 · 个人及对公存款测算工具</title>
+  <meta name="description" content="输入当日年日均新增、当日时点新增、目标日期和目标日均任务，倒推需额外吸纳的存款资金。" />
+  <meta name="author" content="Jason Deng" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="deposit-calculator-share.jpg" />
+  <link rel="image_src" href="https://jasondeng.xin/deposit-calculator-share.jpg?v=20260528" />
+  <meta property="og:title" content="日均存款倒推器" />
+  <meta property="og:description" content="个人及对公存款测算：按当前日均、当前时点和目标任务倒推需吸纳资金。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jasondeng.xin/deposit-calculator.html" />
+  <meta property="og:image" content="https://jasondeng.xin/deposit-calculator-share.jpg?v=20260528" />
+  <meta property="og:image:secure_url" content="https://jasondeng.xin/deposit-calculator-share.jpg?v=20260528" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jasondeng.xin/deposit-calculator-share.jpg?v=20260528" />
+  <meta itemprop="image" content="https://jasondeng.xin/deposit-calculator-share.jpg?v=20260528" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --deposit-navy: #0d2a4a;
+      --deposit-navy-2: #17466f;
+      --deposit-gold: #c8892d;
+      --deposit-gold-soft: #f1d6a6;
+      --deposit-blue-soft: #edf5fb;
+      --deposit-surface: #ffffff;
+      --deposit-line: #d9e2ec;
+      --deposit-text: #16283a;
+      --deposit-muted: #647386;
+      --deposit-green: #137a4a;
+      --deposit-red: #bd3f3f;
+      --deposit-shadow: 0 22px 48px -36px rgba(13, 42, 74, 0.45);
+    }
+
+    body {
+      background:
+        linear-gradient(180deg, #f6f9fc 0%, #eef4f8 52%, #f7f1e7 100%);
+    }
+
+    .deposit-shell {
+      padding: clamp(1.5rem, 3vw, 2.4rem) 0 clamp(3.5rem, 7vw, 5.6rem);
+    }
+
+    .deposit-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 1.6rem;
+      align-items: end;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .deposit-share-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 14px 26px -18px rgba(13, 42, 74, 0.7);
+      align-self: start;
+      background: var(--deposit-navy);
+    }
+
+    .deposit-eyebrow {
+      color: var(--deposit-gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .deposit-hero h1 {
+      color: var(--deposit-navy);
+      font-size: clamp(2rem, 4.5vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+      margin-bottom: 0.85rem;
+    }
+
+    .deposit-hero p {
+      color: var(--deposit-muted);
+      max-width: 68ch;
+      line-height: 1.75;
+    }
+
+    .deposit-date-chip {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--deposit-line);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      min-width: 220px;
+      color: var(--deposit-muted);
+      box-shadow: var(--deposit-shadow);
+    }
+
+    .deposit-date-chip strong {
+      display: block;
+      color: var(--deposit-navy);
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .deposit-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .deposit-tab {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 0.65rem;
+      align-items: center;
+      min-height: 72px;
+      padding: 0.75rem;
+      border: 1px solid var(--deposit-line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--deposit-text);
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .deposit-tab:hover {
+      transform: translateY(-1px);
+      border-color: rgba(200, 137, 45, 0.68);
+    }
+
+    .deposit-tab.active {
+      background: var(--deposit-navy);
+      border-color: var(--deposit-navy);
+      color: #fff;
+    }
+
+    .deposit-tab-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--deposit-blue-soft);
+      color: var(--deposit-navy);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .deposit-tab.active .deposit-tab-icon {
+      background: rgba(200, 137, 45, 0.22);
+      color: var(--deposit-gold-soft);
+    }
+
+    .deposit-tab b,
+    .deposit-tab span {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .deposit-tab b {
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .deposit-tab span {
+      color: var(--deposit-muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      margin-top: 0.18rem;
+    }
+
+    .deposit-tab.active span {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .deposit-workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.88fr) minmax(360px, 1.12fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .deposit-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--deposit-line);
+      border-radius: 8px;
+      box-shadow: var(--deposit-shadow);
+      overflow: hidden;
+    }
+
+    .deposit-card-head {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--deposit-line);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .deposit-card-head h2 {
+      color: var(--deposit-navy);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .deposit-card-head span {
+      color: var(--deposit-muted);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .deposit-card-body {
+      padding: 1.15rem;
+    }
+
+    .deposit-pane[hidden] {
+      display: none !important;
+    }
+
+    .deposit-form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .deposit-field {
+      display: grid;
+      grid-template-columns: minmax(145px, 0.9fr) minmax(180px, 1.1fr);
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .deposit-field label {
+      color: var(--deposit-text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .deposit-input-wrap {
+      position: relative;
+    }
+
+    .deposit-field input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--deposit-line);
+      border-radius: 8px;
+      background: #f9fcff;
+      color: var(--deposit-text);
+      font: inherit;
+      font-size: 1rem;
+      text-align: right;
+      padding: 0.7rem 2.55rem 0.7rem 0.75rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .deposit-field input[type="date"] {
+      padding-right: 0.75rem;
+      text-align: right;
+      color-scheme: light;
+    }
+
+    .deposit-field input:focus {
+      background: #fff;
+      border-color: var(--deposit-navy-2);
+      box-shadow: 0 0 0 3px rgba(23, 70, 111, 0.12);
+    }
+
+    .deposit-unit {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--deposit-muted);
+      font-size: 0.86rem;
+      pointer-events: none;
+    }
+
+    .deposit-helper {
+      color: var(--deposit-muted);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      margin-top: 0.25rem;
+    }
+
+    .deposit-result-main {
+      border-bottom: 1px solid var(--deposit-line);
+      padding: 1.2rem 1.15rem;
+      background:
+        linear-gradient(135deg, rgba(13, 42, 74, 0.97), rgba(23, 70, 111, 0.96)),
+        var(--deposit-navy);
+      color: #fff;
+    }
+
+    .deposit-result-label {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .deposit-result-value {
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    .deposit-result-value.positive {
+      color: #78e1a9;
+    }
+
+    .deposit-result-value.negative {
+      color: #ff9f9f;
+    }
+
+    .deposit-interpretation {
+      margin-top: 0.75rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .deposit-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .deposit-metric {
+      padding: 0.95rem;
+      border-right: 1px solid var(--deposit-line);
+      background: rgba(249, 252, 255, 0.86);
+      min-width: 0;
+    }
+
+    .deposit-metric:last-child {
+      border-right: 0;
+    }
+
+    .deposit-metric b {
+      display: block;
+      color: var(--deposit-navy);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .deposit-metric span {
+      display: block;
+      color: var(--deposit-muted);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      margin-top: 0.25rem;
+    }
+
+    .deposit-note {
+      margin-top: 1rem;
+      border: 1px solid rgba(200, 137, 45, 0.28);
+      background: rgba(200, 137, 45, 0.08);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      color: var(--deposit-text);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .deposit-slider-panel {
+      border-top: 1px solid var(--deposit-line);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .deposit-slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+      color: var(--deposit-text);
+      font-weight: 800;
+    }
+
+    .deposit-slider-head output {
+      min-width: 72px;
+      border-radius: 8px;
+      background: var(--deposit-navy);
+      color: #fff;
+      text-align: center;
+      padding: 0.28rem 0.55rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+
+    .deposit-slider {
+      width: 100%;
+      accent-color: var(--deposit-gold);
+      cursor: pointer;
+    }
+
+    .deposit-slider-scale {
+      display: flex;
+      justify-content: space-between;
+      color: var(--deposit-muted);
+      font-size: 0.78rem;
+      margin-top: 0.25rem;
+    }
+
+    .deposit-formulas {
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.55rem;
+      color: var(--deposit-muted);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .deposit-formulas code {
+      color: var(--deposit-navy);
+      background: rgba(23, 70, 111, 0.08);
+      border: 1px solid rgba(23, 70, 111, 0.1);
+      border-radius: 6px;
+      padding: 0.12rem 0.35rem;
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 900px) {
+      .deposit-hero,
+      .deposit-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .deposit-share-thumb {
+        width: 64px;
+        height: 64px;
+      }
+
+      .deposit-date-chip {
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .deposit-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .deposit-field {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+
+      .deposit-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .deposit-metric {
+        border-right: 0;
+        border-bottom: 1px solid var(--deposit-line);
+      }
+
+      .deposit-metric:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img class="wechat-share-image" src="deposit-calculator-share.jpg" alt="日均存款倒推器分享图" width="300" height="300" />
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-label="厨子邓 首页">
+          <img src="logo.svg" alt="厨子邓 · Jason Deng" class="logo" />
+        </a>
+        <button class="nav-toggle" aria-label="切换菜单" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="writing.html">文章</a></li>
+          <li><a href="index.html#media">影音</a></li>
+          <li><a href="tools.html" class="active">工具</a></li>
+          <li><a href="about.html">关于</a></li>
+          <li><a href="index.html#subscribe" class="nav-cta">订阅</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deposit-shell">
+    <div class="container">
+      <section class="deposit-hero">
+        <img class="deposit-share-thumb" src="deposit-calculator-share.jpg" alt="日均存款倒推器图标" width="72" height="72" />
+        <div>
+          <div class="deposit-eyebrow">Personal & Corporate Deposit Tool</div>
+          <h1>日均存款倒推器</h1>
+          <p>按当日年日均新增、当日时点新增和目标日均任务，倒推还需要额外吸纳多少资金，并用摆放天数滑块查看压力变化。</p>
+        </div>
+        <aside class="deposit-date-chip" aria-label="当前测算日期">
+          <span>今日已过天数</span>
+          <strong id="days-passed-chip">-- 天</strong>
+          <span id="today-chip">--</span>
+        </aside>
+      </section>
+
+      <section class="deposit-workspace" aria-live="polite">
+        <article class="deposit-card">
+          <div class="deposit-card-head">
+            <h2 id="input-title">录入数据</h2>
+            <span>单位：万元</span>
+          </div>
+          <div class="deposit-card-body">
+            <form class="deposit-form">
+              <div class="deposit-field">
+                <label for="current-average">当日的当年日均存款新增数</label>
+                <div class="deposit-input-wrap">
+                  <input class="money-input" id="current-average" inputmode="text" autocomplete="off" placeholder="例如：3,800" />
+                  <span class="deposit-unit">万元</span>
+                </div>
+              </div>
+              <div class="deposit-field">
+                <label for="current-point">当日的当年时点存款新增数</label>
+                <div class="deposit-input-wrap">
+                  <input class="money-input" id="current-point" inputmode="text" autocomplete="off" placeholder="例如：-4,000" />
+                  <span class="deposit-unit">万元</span>
+                </div>
+              </div>
+              <div class="deposit-field">
+                <label for="carry-in-average">年初代入今年日均新增</label>
+                <div class="deposit-input-wrap">
+                  <input class="money-input" id="carry-in-average" inputmode="text" autocomplete="off" placeholder="例如：1,200" />
+                  <span class="deposit-unit">万元</span>
+                </div>
+              </div>
+              <div class="deposit-field">
+                <label for="target-average">目标日期的日均存款任务数</label>
+                <div class="deposit-input-wrap">
+                  <input class="money-input" id="target-average" inputmode="text" autocomplete="off" placeholder="例如：5,500" />
+                  <span class="deposit-unit">万元</span>
+                </div>
+              </div>
+              <div class="deposit-field">
+                <label for="target-date">目标日期</label>
+                <div class="deposit-input-wrap">
+                  <input id="target-date" type="date" />
+                </div>
+              </div>
+              <div class="deposit-slider-panel">
+                <div class="deposit-slider-head">
+                  <label for="placement-days">新增资金摆放天数</label>
+                  <output id="placement-days-label" for="placement-days">-- 天</output>
+                </div>
+                <input class="deposit-slider" id="placement-days" type="range" min="1" max="1" value="1" />
+                <div class="deposit-slider-scale"><span>1 天</span><span id="placement-days-max">-- 天</span></div>
+              </div>
+            </form>
+
+            <p class="deposit-helper">计算口径：当日年日均新增用于还原截至今日的累计积数；当日时点新增默认在剩余自然天数内继续沉淀；滑块表示“额外新增资金”实际可摆放的天数。</p>
+          </div>
+        </article>
+
+        <article class="deposit-card">
+          <div class="deposit-result-main">
+            <div class="deposit-result-label" id="result-label">需额外吸纳资金</div>
+            <div class="deposit-result-value" id="result-value">--</div>
+            <div class="deposit-interpretation" id="result-text">请输入数据后自动计算。</div>
+          </div>
+          <div class="deposit-metrics" id="metric-grid">
+            <div class="deposit-metric"><b id="metric-a">--</b><span id="metric-a-label">当年已过天数</span></div>
+            <div class="deposit-metric"><b id="metric-b">--</b><span id="metric-b-label">目标总天数</span></div>
+            <div class="deposit-metric"><b id="metric-c">--</b><span id="metric-c-label">剩余自然天数</span></div>
+            <div class="deposit-metric"><b id="metric-d">--</b><span id="metric-d-label">当前累计积数</span></div>
+            <div class="deposit-metric"><b id="metric-e">--</b><span id="metric-e-label">目标所需积数</span></div>
+            <div class="deposit-metric"><b id="metric-f">--</b><span id="metric-f-label">需补足积数</span></div>
+            <div class="deposit-metric"><b id="metric-g">--</b><span id="metric-g-label">时点未来贡献</span></div>
+            <div class="deposit-metric"><b id="metric-h">--</b><span id="metric-h-label">年初代入贡献</span></div>
+            <div class="deposit-metric"><b id="metric-i">--</b><span id="metric-i-label">摆放天数</span></div>
+          </div>
+          <div class="deposit-card-body">
+            <div class="deposit-note" id="detail-note">目标日均倒推会按当前日期自动计算当年已过天数，并给出所需新增积数与折算资金。</div>
+            <div class="deposit-formulas">
+              <div><code>当前累计积数 = 当日年日均新增 × 当年已过天数</code></div>
+              <div><code>目标所需积数 = 目标日均任务 × 目标日为当年第几天</code></div>
+              <div><code>需补足积数 = 目标所需积数 - 当前累计积数 - 当日时点新增 × 剩余自然天数 - 年初代入日均新增 × 年初到目标日天数</code></div>
+              <div><code>需额外吸纳资金 = 需补足积数 ÷ 新增资金摆放天数</code></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>厨子邓 · Jason Deng</h4>
+          <p>在 AI 时代用跨学科思维打捞人类文明碎片。一个银行职员的第二大脑。</p>
+        </div>
+        <div class="footer-col">
+          <h5>导航</h5>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="writing.html">文章</a></li>
+            <li><a href="tools.html">工具</a></li>
+            <li><a href="about.html">关于</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>工具</h5>
+          <ul>
+            <li><a href="deposit-calculator.html">日均存款倒推器</a></li>
+            <li><a href="verification-route.html">智行核查助手</a></li>
+            <li><a href="tools.html#scanner">文稿扫描仪</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>关联</h5>
+          <ul>
+            <li><a href="mailto:jason.dengxin@gmail.com">邮箱</a></li>
+            <li><a href="#" rel="me">微信公众号</a></li>
+            <li><a href="#" rel="me">小红书</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jason Deng · jasondeng.xin · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">蜀ICP备2026024937号</a></span>
+        <span>用 Obsidian 写 · 用 Claude 思考 · 在阿里云上托管</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+    const moneyFormatter = new Intl.NumberFormat("zh-CN", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    });
+    const compactFormatter = new Intl.NumberFormat("zh-CN", {
+      maximumFractionDigits: 0
+    });
+
+    const state = {
+      sliderTouched: false
+    };
+
+    const els = {
+      resultLabel: document.getElementById("result-label"),
+      resultValue: document.getElementById("result-value"),
+      resultText: document.getElementById("result-text"),
+      detailNote: document.getElementById("detail-note"),
+      metricA: document.getElementById("metric-a"),
+      metricB: document.getElementById("metric-b"),
+      metricC: document.getElementById("metric-c"),
+      metricD: document.getElementById("metric-d"),
+      metricE: document.getElementById("metric-e"),
+      metricF: document.getElementById("metric-f"),
+      metricG: document.getElementById("metric-g"),
+      metricH: document.getElementById("metric-h"),
+      metricI: document.getElementById("metric-i"),
+      metricALabel: document.getElementById("metric-a-label"),
+      metricBLabel: document.getElementById("metric-b-label"),
+      metricCLabel: document.getElementById("metric-c-label"),
+      metricDLabel: document.getElementById("metric-d-label"),
+      metricELabel: document.getElementById("metric-e-label"),
+      metricFLabel: document.getElementById("metric-f-label"),
+      metricGLabel: document.getElementById("metric-g-label"),
+      metricHLabel: document.getElementById("metric-h-label"),
+      metricILabel: document.getElementById("metric-i-label"),
+      daysPassedChip: document.getElementById("days-passed-chip"),
+      todayChip: document.getElementById("today-chip"),
+      targetDate: document.getElementById("target-date"),
+      placementDays: document.getElementById("placement-days"),
+      placementDaysLabel: document.getElementById("placement-days-label"),
+      placementDaysMax: document.getElementById("placement-days-max")
+    };
+
+    const today = stripTime(new Date());
+    const daysPassed = dayOfYear(today);
+
+    function stripTime(date) {
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function dayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 1);
+      return Math.floor((stripTime(date) - start) / MS_PER_DAY) + 1;
+    }
+
+    function toDateInputValue(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseDateInput(value) {
+      const [year, month, day] = String(value || "").split("-").map(Number);
+      if (!year || !month || !day) return today;
+      return new Date(year, month - 1, day);
+    }
+
+    function defaultTargetDate() {
+      const endOfYear = new Date(today.getFullYear(), 11, 31);
+      const plus30 = new Date(today);
+      plus30.setDate(plus30.getDate() + 30);
+      return plus30 > endOfYear ? endOfYear : plus30;
+    }
+
+    function parseMoney(value) {
+      const raw = String(value || "").trim();
+      const isNegative = raw.includes("-");
+      const digits = raw.replace(/,/g, "").replace(/\D/g, "");
+      if (!digits) return 0;
+      const number = Number(digits);
+      if (!Number.isFinite(number)) return 0;
+      return isNegative ? -number : number;
+    }
+
+    function formatMoney(number) {
+      return `${moneyFormatter.format(Number.isFinite(number) ? number : 0)} 万元`;
+    }
+
+    function formatProduct(number) {
+      return `${moneyFormatter.format(Number.isFinite(number) ? number : 0)} 万元·天`;
+    }
+
+    function formatCompact(number) {
+      return compactFormatter.format(Number.isFinite(number) ? number : 0);
+    }
+
+    function formatSignedInteger(value, final = false) {
+      const raw = String(value || "").trim();
+      const isNegative = raw.includes("-");
+      const digits = raw.replace(/,/g, "").replace(/\D/g, "");
+      if (!digits) return final ? "0" : (isNegative ? "-" : "");
+      const integer = digits.replace(/^0+(?=\d)/, "") || "0";
+      const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      if (isNegative && grouped !== "0") return `-${grouped}`;
+      return grouped;
+    }
+
+    function formatInput(input) {
+      input.value = formatSignedInteger(input.value, true);
+    }
+
+    function formatMoneyTyping(input) {
+      input.value = formatSignedInteger(input.value, false);
+      input.selectionStart = input.selectionEnd = input.value.length;
+    }
+
+    function getMoney(id) {
+      return parseMoney(document.getElementById(id).value);
+    }
+
+    function naturalRemainingDays(targetDate) {
+      return Math.max(1, Math.ceil((stripTime(targetDate) - today) / MS_PER_DAY));
+    }
+
+    function calcReverse(currentAverage, currentPoint, carryInAverage, targetAverage, targetDate, placementDays) {
+      const normalizedTarget = targetDate < today ? today : targetDate;
+      const totalDays = dayOfYear(normalizedTarget);
+      const remainingDays = naturalRemainingDays(normalizedTarget);
+      const currentProduct = currentAverage * daysPassed;
+      const targetProduct = targetAverage * totalDays;
+      const currentPointFutureProduct = currentPoint * remainingDays;
+      const carryInProduct = carryInAverage * totalDays;
+      const productGap = targetProduct - currentProduct - currentPointFutureProduct - carryInProduct;
+      const days = Math.max(1, Math.min(remainingDays, Number(placementDays) || remainingDays));
+      const requiredRaw = productGap / days;
+      const required = Math.max(0, requiredRaw);
+      return {
+        targetDate: normalizedTarget,
+        totalDays,
+        remainingDays,
+        currentProduct,
+        targetProduct,
+        currentPointFutureProduct,
+        carryInProduct,
+        productGap,
+        days,
+        required,
+        requiredRaw
+      };
+    }
+
+    function setResultClass(value) {
+      els.resultValue.classList.remove("positive", "negative");
+      if (value > 0) els.resultValue.classList.add("positive");
+      if (value < 0) els.resultValue.classList.add("negative");
+    }
+
+    function syncSliderMax(targetDate) {
+      const maxDays = naturalRemainingDays(targetDate < today ? today : targetDate);
+      els.placementDays.max = String(maxDays);
+      els.placementDaysMax.textContent = `${formatCompact(maxDays)} 天`;
+      if (!state.sliderTouched || Number(els.placementDays.value) > maxDays) {
+        els.placementDays.value = String(maxDays);
+        state.sliderTouched = false;
+      }
+      els.placementDaysLabel.textContent = `${formatCompact(Number(els.placementDays.value))} 天`;
+      return Number(els.placementDays.value);
+    }
+
+    function render() {
+      const currentAverage = getMoney("current-average");
+      const currentPoint = getMoney("current-point");
+      const carryInAverage = getMoney("carry-in-average");
+      const targetAverage = getMoney("target-average");
+      const targetDate = parseDateInput(els.targetDate.value);
+      const placementDays = syncSliderMax(targetDate);
+      const result = calcReverse(currentAverage, currentPoint, carryInAverage, targetAverage, targetDate, placementDays);
+      renderReverseResult(result);
+    }
+
+    function renderReverseResult(result) {
+      els.resultLabel.textContent = "需额外吸纳资金";
+      els.resultValue.textContent = formatMoney(result.required);
+      setResultClass(result.required);
+
+      if (result.productGap > 0) {
+        els.resultText.textContent = `还需补足 ${formatProduct(result.productGap)}。若新增资金摆放 ${formatCompact(result.days)} 天，需额外吸纳 ${formatMoney(result.required)}。`;
+      } else if (result.productGap < 0) {
+        els.resultText.textContent = `按当前日均和当前时点维持测算，目标日前预计富余 ${formatProduct(Math.abs(result.productGap))}，无需额外吸纳资金。`;
+      } else {
+        els.resultText.textContent = "按当前日均和当前时点维持测算，刚好满足目标日均任务。";
+      }
+
+      els.metricA.textContent = `${formatCompact(daysPassed)} 天`;
+      els.metricB.textContent = `${formatCompact(result.totalDays)} 天`;
+      els.metricC.textContent = `${formatCompact(result.remainingDays)} 天`;
+      els.metricD.textContent = formatProduct(result.currentProduct);
+      els.metricE.textContent = formatProduct(result.targetProduct);
+      els.metricF.textContent = formatProduct(result.productGap);
+      els.metricG.textContent = formatProduct(result.currentPointFutureProduct);
+      els.metricH.textContent = formatProduct(result.carryInProduct);
+      els.metricI.textContent = `${formatCompact(result.days)} 天`;
+
+      const targetLabel = toDateInputValue(result.targetDate);
+      els.detailNote.textContent =
+        `目标日 ${targetLabel} 为当年第 ${formatCompact(result.totalDays)} 天。当前累计积数 ${formatProduct(result.currentProduct)}，当日时点预计贡献 ${formatProduct(result.currentPointFutureProduct)}，年初代入预计贡献 ${formatProduct(result.carryInProduct)}。`;
+    }
+
+    function setup() {
+      const defaultDate = defaultTargetDate();
+      els.targetDate.value = toDateInputValue(defaultDate);
+      els.targetDate.min = toDateInputValue(today);
+      els.targetDate.max = toDateInputValue(new Date(today.getFullYear(), 11, 31));
+      els.daysPassedChip.textContent = `${daysPassed} 天`;
+      els.todayChip.textContent = toDateInputValue(today);
+
+      document.querySelectorAll(".money-input").forEach((input) => {
+        input.addEventListener("input", () => {
+          formatMoneyTyping(input);
+          render();
+        });
+        input.addEventListener("blur", () => {
+          formatInput(input);
+          render();
+        });
+      });
+
+      els.targetDate.addEventListener("input", () => {
+        state.sliderTouched = false;
+        render();
+      });
+
+      els.placementDays.addEventListener("input", () => {
+        state.sliderTouched = true;
+        render();
+      });
+
+      render();
+    }
+
+    setup();
+  </script>
+</body>
+</html>
